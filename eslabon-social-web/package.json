@@ -1,7 +1,7 @@
 {
   "name": "eslabon-social-web",
   "version": "1.0.0",
-  "description": "Sitio informativo independiente sobre la Fundación Eslabón Social Ecuador (FUNESEC)",
+  "description": "Sitio informativo en español, inglés y neerlandés sobre la Fundación Eslabón Social Ecuador (FUNESEC)",
   "private": true,
   "license": "MIT",
   "main": "server.js",

@@ -1,5 +1,7 @@
 'use strict';
 
+const { locale, pathFor } = require('./i18n');
+
 /** Minúsculas y sin tildes, carácter a carácter, para que los índices coincidan con el texto original. */
 function normalize(text) {
   let out = '';
@@ -10,29 +12,33 @@ function normalize(text) {
   return out;
 }
 
-function buildIndex(c) {
+/** Índice de un idioma: los textos, los nombres de sección y las direcciones salen de ese idioma. */
+function buildIndex(c, lang = 'es', videos = []) {
+  const t = locale(lang);
+  const url = (key, hash) => pathFor(lang, key, hash);
   const docs = [];
-  const add = (seccion, url, titulo, ...partes) => {
+  const add = (key, hash, titulo, ...partes) => {
     const texto = partes.flat().filter(Boolean).join(' ');
-    docs.push({ seccion, url, titulo, texto, nTitulo: normalize(titulo), nTexto: normalize(texto) });
+    docs.push({ seccion: t.nav[key], url: url(key, hash), titulo, texto, nTitulo: normalize(titulo), nTexto: normalize(texto) });
   };
 
-  c.inicio.resumen.forEach((r) => add('Inicio', '/', r.titulo, r.texto));
-  c.historia.hitos.forEach((h) => add('Historia', '/historia', `${h.fecha}: ${h.titulo}`, h.texto));
-  c.personas.fundadores.forEach((p) => add('Personas', '/personas', p.nombre, p.rol, p.texto));
-  add('Personas', '/personas#gobernanza', c.personas.gobernanza.titulo, c.personas.gobernanza.texto, c.personas.gobernanza.puntos);
-  c.proyectos.areas.forEach((a) => add('Proyectos', `/proyectos#${a.id}`, a.titulo, a.resumen, a.texto, a.puntos));
-  c.financiamiento.fuentes.forEach((f) => add('Financiamiento', '/financiamiento', f.titulo, f.texto));
+  c.inicio.resumen.forEach((r) => add('inicio', '', r.titulo, r.texto));
+  c.historia.hitos.forEach((h) => add('historia', '', `${h.fecha}: ${h.titulo}`, h.texto));
+  c.personas.fundadores.forEach((p) => add('personas', '', p.nombre, p.rol, p.texto));
+  add('personas', 'gobernanza', c.personas.gobernanza.titulo, c.personas.gobernanza.texto, c.personas.gobernanza.puntos);
+  c.proyectos.areas.forEach((a) => add('proyectos', a.id, a.titulo, a.resumen, a.texto, a.puntos));
+  c.financiamiento.fuentes.forEach((f) => add('financiamiento', '', f.titulo, f.texto));
   const { casitaBelga: cb, asuntoAbierto: aa } = c.financiamiento;
-  add('Financiamiento', '/financiamiento#casita-belga', cb.titulo, cb.texto, cb.puntos);
-  add('Financiamiento', '/financiamiento#asunto-abierto', aa.titulo, aa.texto, aa.puntos);
-  c.lugares.forEach((l) => add('Presencia', '/presencia', `${l.lugar} (${l.pais})`, l.texto));
-  add('Verificación', '/verificacion', 'Lo que está confirmado', c.verificacion.confirmado);
-  add('Verificación', '/verificacion#por-confirmar', 'Lo que falta confirmar', c.verificacion.porConfirmar);
-  c.verificacion.comoVerificar.forEach((v) => add('Verificación', '/verificacion#como-verificar', v.titulo, v.texto));
-  c.verificacion.noConfundir.forEach((n) => add('Verificación', '/verificacion#no-confundir', n.nombre, n.texto));
-  c.preguntas.forEach((p) => add('Preguntas', '/preguntas', p.pregunta, p.respuesta));
-  c.fuentes.forEach((f) => add('Fuentes', '/fuentes', f.titulo, f.nota));
+  add('financiamiento', 'casita-belga', cb.titulo, cb.texto, cb.puntos);
+  add('financiamiento', 'asunto-abierto', aa.titulo, aa.texto, aa.puntos);
+  c.lugares.forEach((l) => add('presencia', '', `${l.lugar} (${l.pais})`, l.texto));
+  add('verificacion', '', t.verificacion.confirmado, c.verificacion.confirmado);
+  add('verificacion', 'por-confirmar', t.verificacion.porConfirmar, c.verificacion.porConfirmar);
+  c.verificacion.comoVerificar.forEach((v) => add('verificacion', 'como-verificar', v.titulo, v.texto));
+  c.verificacion.noConfundir.forEach((n) => add('verificacion', 'no-confundir', n.nombre, n.texto));
+  videos.forEach((v) => add('videos', `video-${v.id}`, v.titulo[lang], v.descripcion[lang]));
+  c.preguntas.forEach((p) => add('preguntas', '', p.pregunta, p.respuesta));
+  c.fuentes.forEach((f) => add('fuentes', '', f.titulo, f.nota));
   return docs;
 }
 

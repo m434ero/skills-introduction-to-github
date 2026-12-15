@@ -8,6 +8,7 @@ const NAMES = {
   csrf: config.cookieName('es_csrf'),
   consent: config.cookieName('es_consent'),
   theme: config.cookieName('es_tema'),
+  lang: config.cookieName('es_idioma'),
 };
 
 function cookieOptions(maxAge) {
@@ -72,28 +73,42 @@ function deny(res, next) {
 
 /* ---------- Consentimiento de cookies ---------- */
 
+// Formato v2: una sola categoría opcional, el contenido multimedia externo (YouTube, Vimeo).
+// Las cookies con el formato anterior (v1) se ignoran y se vuelve a preguntar.
 function readConsent(req) {
-  const m = /^v1:p([01])$/.exec(req.cookies[NAMES.consent] || '');
-  return m ? { preferencias: m[1] === '1' } : null;
+  const m = /^v2:m([01])$/.exec(req.cookies[NAMES.consent] || '');
+  return m ? { multimedia: m[1] === '1' } : null;
 }
 
-function writeConsent(res, preferencias) {
-  res.cookie(NAMES.consent, `v1:p${preferencias ? 1 : 0}`, cookieOptions(180 * DAY));
-  if (!preferencias) res.clearCookie(NAMES.theme, cookieOptions());
+function writeConsent(res, multimedia) {
+  res.cookie(NAMES.consent, `v2:m${multimedia ? 1 : 0}`, cookieOptions(180 * DAY));
 }
 
-/* ---------- Preferencia de tema ---------- */
+/* ---------- Preferencias funcionales: tema e idioma ---------- */
+// Solo se crean cuando la persona elige algo de forma explícita en el encabezado.
 
 const THEMES = ['claro', 'oscuro'];
+const THEME_CHOICES = ['sistema', ...THEMES];
+const LANGS = ['es', 'en', 'nl'];
 
 function readTheme(req) {
   const t = req.cookies[NAMES.theme];
   return THEMES.includes(t) ? t : null;
 }
 
+/** «sistema» no guarda nada: borra la cookie y deja decidir al navegador. */
 function writeTheme(res, theme) {
   if (THEMES.includes(theme)) res.cookie(NAMES.theme, theme, cookieOptions(180 * DAY));
   else res.clearCookie(NAMES.theme, cookieOptions());
+}
+
+function readLang(req) {
+  const l = req.cookies[NAMES.lang];
+  return LANGS.includes(l) ? l : null;
+}
+
+function writeLang(res, lang) {
+  if (LANGS.includes(lang)) res.cookie(NAMES.lang, lang, cookieOptions(180 * DAY));
 }
 
 /** Solo acepta rutas internas para redirigir; evita redirecciones abiertas. */
@@ -108,7 +123,10 @@ module.exports = {
   csrfProtect,
   readConsent,
   writeConsent,
+  THEME_CHOICES,
   readTheme,
   writeTheme,
+  readLang,
+  writeLang,
   safeReturnPath,
 };

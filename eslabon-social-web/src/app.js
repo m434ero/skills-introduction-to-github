@@ -11,26 +11,30 @@ const config = require('./config');
 const security = require('./security');
 const store = require('./store');
 const views = require('./views');
+const i18n = require('./i18n');
+const videoCatalog = require('./videos');
 const { load } = require('./content');
 const { buildIndex, search } = require('./search');
 
-const PAGES = {
-  '/': views.inicio,
-  '/historia': views.historia,
-  '/personas': views.personas,
-  '/proyectos': views.proyectos,
-  '/financiamiento': views.financiamiento,
-  '/presencia': views.presencia,
-  '/verificacion': views.verificacion,
-  '/preguntas': views.preguntas,
-  '/fuentes': views.fuentes,
-  '/privacidad': views.privacidad,
-};
-const SITEMAP = [...Object.keys(PAGES), '/contacto', '/cookies'];
+const { LANGS, DEFAULT_LANG, pathFor } = i18n;
 
-function createApp() {
-  const content = load();
-  const index = buildIndex(content);
+/** Páginas sin lógica propia: clave → vista. El resto (buscar, cookies, contacto) se declara aparte. */
+const SIMPLE = ['inicio', 'historia', 'personas', 'proyectos', 'financiamiento', 'presencia', 'verificacion', 'videos', 'preguntas', 'fuentes', 'privacidad'];
+/** El buscador no se indexa, así que no entra en el mapa del sitio. */
+const SITEMAP = i18n.PAGE_KEYS.filter((k) => k !== 'buscar');
+
+/**
+ * Crea la aplicación. Las opciones sirven para las pruebas:
+ *   siteMode: 'revision' | 'publico' (por defecto, el de la configuración)
+ *   videos:   catálogo alternativo a content/videos.json
+ */
+function createApp(options = {}) {
+  const siteMode = options.siteMode || config.siteMode;
+  const revision = siteMode !== 'publico';
+  const contents = load();
+  i18n.validateLocales();
+  const videos = options.videos ? videoCatalog.validate(options.videos) : videoCatalog.load();
+  const indexes = Object.fromEntries(LANGS.map((l) => [l, buildIndex(contents[l], l, videos)]));
   const app = express();
 
   app.disable('x-powered-by');
@@ -48,6 +52,9 @@ function createApp() {
         imgSrc: ["'self'", 'data:'],
         fontSrc: ["'self'"],
         connectSrc: ["'self'"],
+        mediaSrc: ["'self'"],
+        // Únicos marcos permitidos: los reproductores de video, y solo tras el permiso del visitante.
+        frameSrc: ['https://www.youtube-nocookie.com', 'https://player.vimeo.com'],
         manifestSrc: ["'self'"],
         formAction: ["'self'"],
         baseUri: ["'none'"],
@@ -62,6 +69,8 @@ function createApp() {
   }));
   app.use((req, res, next) => {
     res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
+    // En revisión, ningún buscador debe indexar el sitio (páginas, archivos ni API).
+    if (revision) res.set('X-Robots-Tag', 'noindex, nofollow');
     next();
   });
 
@@ -79,6 +88,8 @@ function createApp() {
   app.use(express.static(path.join(__dirname, '..', 'public'), {
     maxAge: config.prod ? '7d' : 0,
     index: false,
+    // Sin redirección de carpetas: /videos es una página, aunque exista la carpeta public/videos.
+    redirect: false,
     dotfiles: 'ignore',
     setHeaders: (res) => res.set('X-Content-Type-Options', 'nosniff'),
   }));
@@ -96,7 +107,7 @@ function createApp() {
       return ip ? ipKeyGenerator(ip) : 'desconocido';
     },
     handler: (req, res, next) => {
-      const err = new Error('Demasiadas peticiones. Espera unos minutos y vuelve a intentarlo.');
+      const err = new Error('Demasiadas peticiones.');
       err.status = 429;
       next(err);
     },
@@ -108,86 +119,163 @@ function createApp() {
   app.use(security.csrfToken);
 
   /* ---------- Contexto común de las vistas ---------- */
-  app.use((req, res, next) => {
-    res.locals.ctx = {
-      content,
+
+  /** Idioma de la petición: el de la ruta; en las acciones sin ruta propia, el que declara el formulario. */
+  function requestLang(req) {
+    const fromPath = i18n.langOfPath(req.path);
+    if (fromPath !== DEFAULT_LANG) return fromPath;
+    const declared = req.body && req.body.idioma;
+    return i18n.isLang(declared) ? declared : DEFAULT_LANG;
+  }
+
+  function context(req, res, pageKey = null, lang = requestLang(req)) {
+    const langCookie = security.readLang(req);
+    const preferred = i18n.preferredLang(req.get('accept-language'));
+    // Dirección a la que volver tras cambiar idioma, tema o cookies: la actual, si es segura.
+    const back = security.safeReturnPath(req.method === 'GET' ? req.originalUrl : req.path);
+    return {
+      lang,
+      t: i18n.locale(lang),
+      content: contents[lang],
+      videos,
+      pageKey,
       path: req.path,
-      csrf: res.locals.csrf,
+      returnPath: back === '/' && req.path !== '/' ? req.path : back,
+      url: (key, hash) => pathFor(lang, key, hash),
+      csrf: res.locals.csrf || '',
       consent: security.readConsent(req),
       theme: security.readTheme(req),
+      // Solo se sugiere otro idioma en las páginas en español y a quien aún no eligió ninguno.
+      suggestLang: lang === DEFAULT_LANG && !langCookie && preferred && preferred !== DEFAULT_LANG ? preferred : null,
+      siteMode,
       siteUrl: config.siteUrl,
       contactEmail: config.contactEmail,
       cookieNames: security.NAMES,
     };
-    next();
-  });
-
-  const page = (res, markup, status = 200) => {
-    res.status(status).set('Cache-Control', 'private, no-cache').type('html').send(markup);
-  };
-  const wantsJson = (req) => req.is('json') || (req.get('accept') || '').includes('application/json');
-
-  /* ---------- Páginas ---------- */
-  for (const [route, view] of Object.entries(PAGES)) {
-    app.get(route, (req, res) => page(res, view(res.locals.ctx)));
   }
 
-  app.get('/buscar', (req, res) => {
-    page(res, views.buscar(res.locals.ctx, search(index, typeof req.query.q === 'string' ? req.query.q : '')));
+  const page = (res, markup, status = 200) => {
+    res.status(status).set('Cache-Control', 'private, no-cache').vary('Cookie').vary('Accept-Language').type('html').send(markup);
+  };
+  const wantsJson = (req) => req.is('json') || (req.get('accept') || '').includes('application/json');
+  const queryLang = (req) => {
+    if (req.query.lang === undefined) return DEFAULT_LANG;
+    if (i18n.isLang(req.query.lang)) return req.query.lang;
+    const err = new Error('Idioma no admitido.');
+    err.status = 400;
+    throw err;
+  };
+
+  /* ---------- Idioma ---------- */
+
+  // Elegir idioma en el encabezado guarda la cookie funcional es_idioma y lleva a la misma página traducida.
+  app.get('/idioma/:lang', (req, res, next) => {
+    const { lang } = req.params;
+    if (!i18n.isLang(lang)) return next();
+    security.writeLang(res, lang);
+    const back = security.safeReturnPath(req.query.volver);
+    res.set('Cache-Control', 'no-store').redirect(303, i18n.translatePath(back, lang));
   });
 
-  app.get('/cookies', (req, res) => {
-    page(res, views.cookies(res.locals.ctx, { saved: req.query.guardado === '1', themeNotice: req.query.aviso === 'tema' }));
+  // Quien ya eligió inglés o neerlandés entra directo a su portada. Nunca se redirige por Accept-Language.
+  app.get('/', (req, res, next) => {
+    const chosen = security.readLang(req);
+    if (!chosen || chosen === DEFAULT_LANG) return next();
+    res.set('Cache-Control', 'private, no-store').vary('Cookie').redirect(302, pathFor(chosen, 'inicio'));
   });
 
-  app.get('/contacto', (req, res) => {
-    page(res, views.contacto(res.locals.ctx, { sent: req.query.enviado === '1' }));
-  });
+  /* ---------- Páginas, en cada idioma ---------- */
+  // Un solo contador para el formulario: el cupo no se multiplica por idioma.
+  const contactLimiter = limiter(config.contactLimit, 60 * 60 * 1000);
+  for (const lang of LANGS) {
+    const at = (key) => pathFor(lang, key);
+    const ctx = (req, res, key) => context(req, res, key, lang);
 
-  /* ---------- Acciones ---------- */
-  app.post('/contacto', limiter(config.contactLimit, 60 * 60 * 1000), security.csrfProtect, async (req, res, next) => {
-    try {
-      // Campo trampa: los robots lo rellenan. Se responde como si todo fuera bien, sin guardar nada.
-      if (req.body.empresa) return res.redirect(303, '/contacto?enviado=1');
-      const { data, errors, ok } = store.validate(req.body);
-      if (!ok) return page(res, views.contacto(res.locals.ctx, { values: data, errors }), 422);
-      await store.save(data);
-      res.redirect(303, '/contacto?enviado=1');
-    } catch (err) {
-      next(err);
+    for (const key of SIMPLE) {
+      app.get(at(key), (req, res) => page(res, views[key](ctx(req, res, key))));
     }
-  });
 
+    app.get(at('buscar'), (req, res) => {
+      const q = typeof req.query.q === 'string' ? req.query.q : '';
+      page(res, views.buscar(ctx(req, res, 'buscar'), search(indexes[lang], q)));
+    });
+
+    app.get(at('cookies'), (req, res) => {
+      page(res, views.cookies(ctx(req, res, 'cookies'), { saved: req.query.guardado === '1' }));
+    });
+
+    app.get(at('contacto'), (req, res) => {
+      page(res, views.contacto(ctx(req, res, 'contacto'), { sent: req.query.enviado === '1' }));
+    });
+
+    app.post(at('contacto'), contactLimiter, security.csrfProtect, async (req, res, next) => {
+      try {
+        const done = `${at('contacto')}?enviado=1`;
+        // Campo trampa: los robots lo rellenan. Se responde como si todo fuera bien, sin guardar nada.
+        if (req.body.empresa) return res.redirect(303, done);
+        const { data, errors, ok } = store.validate(req.body);
+        if (!ok) return page(res, views.contacto(ctx(req, res, 'contacto'), { values: data, errors }), 422);
+        await store.save(data, lang);
+        res.redirect(303, done);
+      } catch (err) {
+        next(err);
+      }
+    });
+  }
+
+  /* ---------- Acciones comunes ---------- */
+
+  // Consentimiento v2: una sola categoría opcional, el contenido multimedia externo.
   app.post('/cookies/consentimiento', security.csrfProtect, (req, res) => {
-    const { accion, preferencias } = req.body;
-    const allow = accion === 'aceptar' || (accion === 'guardar' && (preferencias === 'on' || preferencias === true));
+    const { accion, multimedia } = req.body;
+    const allow = accion === 'aceptar' || accion === 'multimedia' || (accion === 'guardar' && (multimedia === 'on' || multimedia === true));
     security.writeConsent(res, allow);
-    if (wantsJson(req)) return res.json({ ok: true, preferencias: allow });
+    if (wantsJson(req)) return res.set('Cache-Control', 'no-store').json({ ok: true, multimedia: allow });
     res.redirect(303, security.safeReturnPath(req.body.volver));
   });
 
-  app.post('/preferencias/tema', security.csrfProtect, (req, res) => {
-    const consent = security.readConsent(req);
-    const saved = Boolean(consent && consent.preferencias);
-    if (saved) security.writeTheme(res, req.body.tema);
-    if (wantsJson(req)) return res.json({ ok: true, guardado: saved });
-    res.redirect(303, saved ? security.safeReturnPath(req.body.volver) : '/cookies?aviso=tema');
+  // Tema: «claro» y «oscuro» guardan la cookie funcional es_tema; «sistema» la borra.
+  app.post('/preferencias/tema', security.csrfProtect, (req, res, next) => {
+    const { tema } = req.body;
+    if (!security.THEME_CHOICES.includes(tema)) {
+      const err = new Error('Tema no admitido.');
+      err.status = 400;
+      return next(err);
+    }
+    security.writeTheme(res, tema);
+    if (wantsJson(req)) return res.set('Cache-Control', 'no-store').json({ ok: true, tema });
+    res.redirect(303, security.safeReturnPath(req.body.volver));
   });
 
   /* ---------- API pública de solo lectura ---------- */
   app.get('/api/salud', (req, res) => res.set('Cache-Control', 'no-store').json({ ok: true }));
-  app.get('/api/contenido', (req, res) => res.set('Cache-Control', 'public, max-age=300').json(content));
+  app.get('/api/contenido', (req, res) => {
+    res.set('Cache-Control', 'public, max-age=300').json(contents[queryLang(req)]);
+  });
+  app.get('/api/videos', (req, res) => res.set('Cache-Control', 'public, max-age=300').json(videos));
   app.get('/api/buscar', (req, res) => {
-    res.set('Cache-Control', 'no-store').json(search(index, typeof req.query.q === 'string' ? req.query.q : ''));
+    const lang = queryLang(req);
+    res.set('Cache-Control', 'no-store').json({ lang, ...search(indexes[lang], typeof req.query.q === 'string' ? req.query.q : '') });
   });
 
   /* ---------- Buscadores ---------- */
   app.get('/robots.txt', (req, res) => {
-    res.type('text/plain').send(`User-agent: *\nDisallow: /api/\nDisallow: /buscar\nSitemap: ${config.siteUrl}/sitemap.xml\n`);
+    const lines = revision
+      ? ['User-agent: *', 'Disallow: /']
+      : ['User-agent: *', 'Disallow: /api/', 'Disallow: /idioma/', ...LANGS.map((l) => `Disallow: ${pathFor(l, 'buscar')}`), `Sitemap: ${config.siteUrl}/sitemap.xml`];
+    res.type('text/plain').send(`${lines.join('\n')}\n`);
   });
   app.get('/sitemap.xml', (req, res) => {
-    const urls = SITEMAP.map((p) => `  <url><loc>${config.siteUrl}${p}</loc><lastmod>${content.meta.actualizado}</lastmod></url>`).join('\n');
-    res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+    const abs = (lang, key) => config.siteUrl + pathFor(lang, key);
+    const urls = SITEMAP.flatMap((key) => LANGS.map((lang) => [
+      '  <url>',
+      `    <loc>${abs(lang, key)}</loc>`,
+      `    <lastmod>${contents[lang].meta.actualizado}</lastmod>`,
+      ...LANGS.map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${abs(alt, key)}"/>`),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(DEFAULT_LANG, key)}"/>`,
+      '  </url>',
+    ].join('\n'))).join('\n');
+    res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
   });
 
   /* ---------- Errores ---------- */
@@ -203,24 +291,14 @@ function createApp() {
     if (status < 400 || status > 599) status = 500;
     if (status >= 500) console.error(err);
 
-    const TEXT = {
-      400: ['Petición no válida', 'No pudimos entender la petición.'],
-      403: ['Acción no permitida', 'El formulario caducó o la petición no vino de este sitio. Vuelve atrás, recarga la página e inténtalo otra vez.'],
-      404: ['Página no encontrada', 'La dirección no existe o cambió de lugar.'],
-      413: ['Mensaje demasiado grande', 'Lo que enviaste supera el tamaño permitido.'],
-      429: ['Demasiadas peticiones', 'Espera unos minutos y vuelve a intentarlo.'],
-      503: ['Servicio no disponible', 'El buzón está lleno por ahora. Inténtalo más tarde.'],
-    };
-    const [title, message] = TEXT[status] || ['Algo salió mal', 'Ocurrió un error inesperado. Inténtalo de nuevo en unos minutos.'];
+    const lang = requestLang(req);
+    const texts = i18n.locale(lang).errores;
+    const { titulo } = texts[status] || texts.generico;
 
     if (req.path.startsWith('/api/') || wantsJson(req)) {
-      return res.status(status).set('Cache-Control', 'no-store').json({ ok: false, error: title });
+      return res.status(status).set('Cache-Control', 'no-store').json({ ok: false, error: titulo });
     }
-    const ctx = res.locals.ctx || {
-      content, path: req.path, csrf: res.locals.csrf || '', consent: { preferencias: false }, theme: null,
-      siteUrl: config.siteUrl, contactEmail: config.contactEmail, cookieNames: security.NAMES,
-    };
-    page(res, views.error(ctx, { status, title, message }), status);
+    page(res, views.error(context(req, res, null, lang), { status }), status);
   });
 
   return app;

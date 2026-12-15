@@ -28,6 +28,8 @@ module.exports = {
   contactLimit: Number(process.env.CONTACT_LIMIT) || 5,
   serverless: process.env.SERVERLESS === '1',
   forceHttps: process.env.FORCE_HTTPS === '1',
+  // 'revision' (por defecto): versión preliminar, cerrada a buscadores. 'publico': sitio abierto.
+  siteMode: process.env.SITE_MODE === 'publico' ? 'publico' : 'revision',
   trustProxy: trustProxy(),
   dataDir: process.env.DATA_DIR || path.join(__dirname, '..', 'data'),
   // El prefijo __Host- obliga al navegador a aceptar la cookie solo con Secure, Path=/ y sin Domain.

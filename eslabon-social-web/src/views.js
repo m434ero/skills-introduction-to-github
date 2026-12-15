@@ -2,30 +2,15 @@
 
 const { html, raw, paragraphs } = require('./html');
 const { TIPOS } = require('./store');
+const i18n = require('./i18n');
+const videoCatalog = require('./videos');
 const pkg = require('../package.json');
 
-const NAV = [
-  ['/historia', 'Historia'],
-  ['/personas', 'Personas'],
-  ['/proyectos', 'Proyectos'],
-  ['/financiamiento', 'Financiamiento'],
-  ['/presencia', 'Presencia'],
-  ['/verificacion', 'Verificación'],
-];
-const FOOT = [
-  ['/preguntas', 'Preguntas frecuentes'],
-  ['/fuentes', 'Fuentes'],
-  ['/contacto', 'Contacto'],
-  ['/buscar', 'Buscar'],
-  ['/cookies', 'Cookies'],
-  ['/privacidad', 'Privacidad'],
-];
+const { LANGS, OG_LOCALE, fmt } = i18n;
 
-const CERTEZA = {
-  confirmado: ['Confirmado', 'Lo dicen las fuentes propias de la organización o varias fuentes.'],
-  'fuente-unica': ['Fuente única', 'Lo dice una sola fuente o un directorio comercial.'],
-  'por-confirmar': ['Por confirmar', 'Dato dudoso o sin resolver.'],
-};
+const NAV = ['historia', 'personas', 'proyectos', 'financiamiento', 'presencia', 'verificacion', 'videos'];
+const FOOT = ['preguntas', 'fuentes', 'contacto', 'buscar', 'cookies', 'privacidad'];
+const THEMES = ['sistema', 'claro', 'oscuro'];
 
 /* ---------- Piezas ---------- */
 
@@ -35,18 +20,46 @@ const ICONS = {
   agricultura: '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 13c-4 0-6-2-6-6 4 0 6 2 6 6z"/><path d="M12 10c0-3.500 2-5.500 6-5.500 0 3.500-2 5.500-6 5.500z"/><path d="M5 21h14"/></svg>',
   intercambio: '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.500 2.600 3.800 5.600 3.800 9s-1.300 6.400-3.800 9c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z"/></svg>',
   buscar: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>',
-  tema: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>',
+
+  sistema: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  claro: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  oscuro: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>',
+  reloj: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  calendario: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  audio: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.500 8.500a5 5 0 0 1 0 7"/></svg>',
+  camara: '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="13" height="12" rx="2"/><path d="M15.500 10.500l6-3.500v10l-6-3.500z"/></svg>',
+  play: '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg>',
 };
 const icon = (name) => raw(ICONS[name] || '');
 
-function badge(certeza) {
-  const [label, title] = CERTEZA[certeza] || CERTEZA['por-confirmar'];
-  return html`<span class="certeza certeza--${certeza}" title="${title}">${label}</span>`;
+function badge(ctx, certeza) {
+  const c = ctx.t.certeza[certeza] || ctx.t.certeza['por-confirmar'];
+  return html`<span class="certeza certeza--${certeza}" title="${c.descripcion}">${c.etiqueta}</span>`;
 }
 
 const bullets = (items, cls = 'lista') => html`<ul class="${cls}">${items.map((i) => html`<li>${i}</li>`)}</ul>`;
 
 const csrfField = (ctx) => html`<input type="hidden" name="_csrf" value="${ctx.csrf}">`;
+
+/**
+ * Texto de locales con enlaces internos y marcas: "Lee la [política](privacidad#ancla) o escribe a {correo}".
+ * Solo se enlazan claves de página conocidas; todo lo demás se escapa como texto.
+ */
+function rich(ctx, text, extra = {}) {
+  const out = [];
+  const re = /\[([^\]]+)\]\(([a-z]+)(?:#([a-z-]+))?\)|\{(\w+)\}/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(text))) {
+    out.push(text.slice(last, m.index));
+    if (m[4]) out.push(Object.hasOwn(extra, m[4]) ? extra[m[4]] : m[0]);
+    else if (i18n.PAGE_KEYS.includes(m[2])) out.push(html`<a href="${ctx.url(m[2], m[3])}">${m[1]}</a>`);
+    else out.push(m[1]);
+    last = re.lastIndex;
+  }
+  out.push(text.slice(last));
+  return out;
+}
 
 function pageHead(kicker, title, intro) {
   return html`<header class="cabecera">
@@ -58,108 +71,156 @@ function pageHead(kicker, title, intro) {
   </header>`;
 }
 
+const langHref = (ctx, lang) => `/idioma/${lang}?volver=${encodeURIComponent(ctx.returnPath)}`;
+
 function cookieBanner(ctx) {
-  if (ctx.consent || ctx.path === '/cookies') return '';
-  return html`<section class="aviso-cookies" id="aviso-cookies" aria-label="Aviso de cookies">
+  if (ctx.consent || ctx.pageKey === 'cookies') return '';
+  const t = ctx.t.cookies;
+  return html`<section class="aviso-cookies" id="aviso-cookies" aria-label="${t.bannerAria}">
     <div class="aviso-cookies__texto">
-      <h2>Este sitio usa cookies</h2>
-      <p>Usamos cookies necesarias para que el sitio funcione de forma segura. Con tu permiso, también una cookie de preferencias para recordar el tema claro u oscuro. No hay cookies de publicidad ni de seguimiento. <a href="/cookies">Más información y configuración</a>.</p>
+      <h2>${t.bannerTitulo}</h2>
+      <p>${t.bannerTexto} <a href="${ctx.url('cookies')}">${t.bannerEnlace}</a>.</p>
     </div>
     <form class="aviso-cookies__acciones" method="post" action="/cookies/consentimiento" data-consentimiento>
       ${csrfField(ctx)}
-      <input type="hidden" name="volver" value="${ctx.path}">
-      <button class="boton boton--secundario" type="submit" name="accion" value="rechazar">Solo necesarias</button>
-      <button class="boton" type="submit" name="accion" value="aceptar">Aceptar todas</button>
+      <input type="hidden" name="volver" value="${ctx.returnPath}">
+      <input type="hidden" name="idioma" value="${ctx.lang}">
+      <button class="boton boton--secundario" type="submit" name="accion" value="rechazar">${t.soloNecesarias}</button>
+      <button class="boton" type="submit" name="accion" value="aceptar">${t.aceptarTodas}</button>
     </form>
   </section>`;
+}
+
+/** Sugerencia discreta de idioma: nunca se redirige solo por Accept-Language. */
+function langNotice(ctx) {
+  const lang = ctx.suggestLang;
+  if (!lang) return '';
+  const t = i18n.locale(lang).avisoIdioma;
+  return html`<aside class="aviso-idioma" lang="${lang}" aria-label="${t.etiqueta}" data-aviso-idioma>
+    <div class="contenedor aviso-idioma__fila">
+      <p>${t.texto}</p>
+      <p class="aviso-idioma__acciones">
+        <a class="boton boton--pequeno" href="${langHref(ctx, lang)}" hreflang="${lang}" rel="nofollow">${t.ver}</a>
+        <a class="aviso-idioma__cerrar" href="${langHref(ctx, ctx.lang)}" rel="nofollow" data-cerrar>${t.cerrar}</a>
+      </p>
+    </div>
+  </aside>`;
+}
+
+function langSwitcher(ctx) {
+  const names = ctx.t.idiomas;
+  return html`<nav class="idiomas" aria-label="${ctx.t.comun.idioma}">
+    <ul>${LANGS.map((l) => html`<li><a href="${langHref(ctx, l)}" lang="${l}" hreflang="${l}" rel="nofollow" title="${names[l]}"${l === ctx.lang ? raw(' aria-current="true"') : ''}><span aria-hidden="true">${l.toUpperCase()}</span><span class="oculto">${names[l]}</span></a></li>`)}</ul>
+  </nav>`;
+}
+
+function themeControl(ctx) {
+  const t = ctx.t.tema;
+  const current = ctx.theme || 'sistema';
+  return html`<form class="tema" method="post" action="/preferencias/tema" data-tema>
+    ${csrfField(ctx)}
+    <input type="hidden" name="volver" value="${ctx.returnPath}">
+    <input type="hidden" name="idioma" value="${ctx.lang}">
+    <div class="tema__grupo" role="group" aria-label="${ctx.t.comun.tema}">
+      ${THEMES.map((th) => html`<button type="submit" name="tema" value="${th}" aria-pressed="${th === current ? 'true' : 'false'}" title="${t[`${th}Titulo`]}">${icon(th)}<span class="tema__texto">${t[th]}</span></button>`)}
+    </div>
+  </form>`;
 }
 
 /* ---------- Plantilla base ---------- */
 
 function layout(ctx, { title, description, body, noindex }) {
   const { meta } = ctx.content;
-  const fullTitle = title ? `${title} · ${meta.nombre}` : `${meta.nombre} (${meta.sigla}) · Sitio informativo`;
+  const { t, lang } = ctx;
+  const fullTitle = title ? `${title} · ${meta.nombre}` : `${meta.nombre} (${meta.sigla}) · ${t.comun.sufijoTitulo}`;
   const desc = description || meta.descripcion;
-  const canonical = ctx.siteUrl + (ctx.path === '/' ? '/' : ctx.path);
   const v = pkg.version;
   const themeAttr = ctx.theme ? raw(` data-theme="${ctx.theme}"`) : '';
-  const nextTheme = ctx.theme === 'oscuro' ? 'claro' : 'oscuro';
+  const revision = ctx.siteMode !== 'publico';
+  const abs = (l) => ctx.siteUrl + i18n.pathFor(l, ctx.pageKey);
+  const robots = revision ? 'noindex, nofollow' : (noindex ? 'noindex' : '');
 
-  const navLink = ([href, label]) => html`<li><a href="${href}"${ctx.path === href ? raw(' aria-current="page"') : ''}>${label}</a></li>`;
+  const navLink = (key) => html`<li><a href="${ctx.url(key)}"${ctx.pageKey === key ? raw(' aria-current="page"') : ''}>${t.nav[key]}</a></li>`;
 
   return html`<!doctype html>
-<html lang="es"${themeAttr}>
+<html lang="${lang}"${themeAttr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${fullTitle}</title>
 <meta name="description" content="${desc}">
-${noindex ? raw('<meta name="robots" content="noindex">') : ''}
+${robots ? html`<meta name="robots" content="${robots}">` : ''}
 <meta name="csrf-token" content="${ctx.csrf}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0f4c4a">
+<meta name="theme-color" content="#0a3635">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="${canonical}">
+${ctx.pageKey ? html`<link rel="canonical" href="${abs(lang)}">
+${LANGS.map((l) => html`<link rel="alternate" hreflang="${l}" href="${abs(l)}">\n`)}<link rel="alternate" hreflang="x-default" href="${abs(i18n.DEFAULT_LANG)}">
+<meta property="og:url" content="${abs(lang)}">` : ''}
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_EC">
-<meta property="og:title" content="${fullTitle}">
+<meta property="og:site_name" content="${meta.nombre}">
+<meta property="og:locale" content="${OG_LOCALE[lang]}">
+${LANGS.filter((l) => l !== lang).map((l) => html`<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">\n`)}<meta property="og:title" content="${fullTitle}">
 <meta property="og:description" content="${desc}">
-<meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${ctx.siteUrl}/img/compartir.png">
 <link rel="icon" href="/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/css/styles.css?v=${v}">
 <script src="/js/app.js?v=${v}" defer></script>
 </head>
-<body>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
-<p class="franja">Sitio informativo independiente · No es la página oficial de la fundación</p>
+<body data-multimedia="${ctx.consent && ctx.consent.multimedia ? 'si' : 'no'}">
+<a class="saltar" href="#contenido">${t.comun.saltar}</a>
 <header class="encabezado">
+  <div class="barra">
+    <div class="contenedor barra__fila">
+      ${revision ? html`<p class="franja"><span class="franja__punto" aria-hidden="true"></span>${t.comun.franjaRevision}</p>` : ''}
+      <div class="barra__controles" role="group" aria-label="${t.comun.utilidades}">
+        ${langSwitcher(ctx)}
+        ${themeControl(ctx)}
+      </div>
+    </div>
+  </div>
   <div class="contenedor encabezado__fila">
-    <a class="logo" href="/" aria-label="${meta.nombre}, inicio">
+    <a class="logo" href="${ctx.url('inicio')}" aria-label="${fmt(t.comun.logoInicio, { nombre: meta.nombre })}">
       <img class="logo__marca" src="/img/logo-112.png" width="59" height="56" alt="">
       <span class="logo__texto"><strong>Eslabón Social</strong><span>Ecuador · ${meta.sigla}</span></span>
     </a>
     <div class="encabezado__acciones">
-      <a class="icono-boton" href="/buscar" aria-label="Buscar en el sitio">${icon('buscar')}</a>
-      <form method="post" action="/preferencias/tema" data-tema>
-        ${csrfField(ctx)}
-        <input type="hidden" name="volver" value="${ctx.path}">
-        <button class="icono-boton" type="submit" name="tema" value="${nextTheme}" aria-label="Cambiar entre tema claro y oscuro">${icon('tema')}</button>
-      </form>
-      <a class="boton boton--pequeno" href="/contacto">Contacto</a>
+      <a class="buscar-enlace" href="${ctx.url('buscar')}" aria-label="${t.comun.buscarSitio}"${ctx.pageKey === 'buscar' ? raw(' aria-current="page"') : ''}>${icon('buscar')}<span class="buscar-enlace__texto" aria-hidden="true">${t.comun.buscar}</span></a>
+      <a class="boton boton--pequeno" href="${ctx.url('contacto')}">${t.comun.contacto}</a>
     </div>
   </div>
-  <nav class="navegacion" aria-label="Secciones">
+  <nav class="navegacion" aria-label="${t.comun.navSecciones}">
     <div class="contenedor">
-      <ul>${navLink(['/', 'Inicio'])}${NAV.map(navLink)}</ul>
+      <ul>${navLink('inicio')}${NAV.map(navLink)}</ul>
     </div>
   </nav>
 </header>
+${langNotice(ctx)}
 <main id="contenido" tabindex="-1">
 ${body}
 </main>
 <footer class="pie">
   <div class="contenedor pie__rejilla">
-    <div>
+    <div class="pie__marca">
       <p class="pie__titulo">${meta.nombre}</p>
       <p>${meta.lema}</p>
       <p class="pie__aviso">${meta.aviso}</p>
-      <p class="pie__aviso">El logotipo pertenece a Eslabón Social y se muestra solo para identificar a la organización.</p>
+      <p class="pie__aviso">${t.comun.avisoLogo}</p>
     </div>
-    <nav aria-label="Secciones principales">
-      <p class="pie__titulo">Secciones</p>
-      <ul>${NAV.map(([h, l]) => html`<li><a href="${h}">${l}</a></li>`)}</ul>
+    <nav aria-label="${t.comun.pieSeccionesAria}">
+      <p class="pie__titulo">${t.comun.pieSecciones}</p>
+      <ul>${NAV.map((k) => html`<li><a href="${ctx.url(k)}">${t.nav[k]}</a></li>`)}</ul>
     </nav>
-    <nav aria-label="Más información">
-      <p class="pie__titulo">Más</p>
-      <ul>${FOOT.map(([h, l]) => html`<li><a href="${h}">${l}</a></li>`)}</ul>
+    <nav aria-label="${t.comun.pieMasAria}">
+      <p class="pie__titulo">${t.comun.pieMas}</p>
+      <ul>${FOOT.map((k) => html`<li><a href="${ctx.url(k)}">${t.nav[k]}</a></li>`)}</ul>
     </nav>
   </div>
   <div class="contenedor pie__base">
-    <p>Última revisión del contenido: <time datetime="${meta.actualizado}">${formatDate(meta.actualizado)}</time></p>
-    <p><a href="#contenido">Volver arriba</a></p>
+    <p>${t.comun.ultimaRevision} <time datetime="${meta.actualizado}">${i18n.formatDate(lang, meta.actualizado)}</time></p>
+    <p><a href="#contenido">${t.comun.volverArriba}</a></p>
   </div>
 </footer>
 ${cookieBanner(ctx)}
@@ -167,16 +228,101 @@ ${cookieBanner(ctx)}
 </html>`.toString();
 }
 
-function formatDate(iso) {
-  const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  const [y, m, d] = String(iso).split('-').map(Number);
-  return y && m && d ? `${d} de ${meses[m - 1]} de ${y}` : String(iso);
+/* ---------- Videos ---------- */
+
+function videoFrame(ctx, v) {
+  const t = ctx.t.videos;
+  const titulo = v.titulo[ctx.lang];
+  const ext = videoCatalog.external(v);
+
+  if (!ext) {
+    const subs = v.subtitulos || {};
+    return html`<div class="video__marco">
+      <video controls preload="none" playsinline poster="${v.poster}" aria-label="${fmt(t.tituloMarco, { titulo })}">
+        <source src="${v.archivo}" type="video/mp4">
+        ${LANGS.filter((l) => subs[l]).map((l) => html`<track kind="subtitles" src="${subs[l]}" srclang="${l}" label="${ctx.t.idiomas[l]}"${l === ctx.lang ? raw(' default') : ''}>`)}
+        <p>${t.sinSoporte} <a href="${v.archivo}">${t.descargar}</a></p>
+      </video>
+    </div>`;
+  }
+
+  // Fachada: no se pide nada a YouTube o Vimeo hasta que la persona lo permite.
+  // Sin JavaScript, la imagen es un enlace normal al video en ese servicio.
+  const p = { proveedor: ext.proveedor };
+  return html`<div class="video__marco video__marco--externo" data-video data-marco="${ext.marco}" data-titulo="${fmt(t.tituloMarco, { titulo })}">
+      <a class="video__fachada" href="${ext.pagina}" rel="noopener noreferrer" data-reproducir>
+        <img src="${v.poster}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="video__play" aria-hidden="true">${icon('play')}</span>
+        <span class="oculto">${fmt(t.reproducirEn, { titulo, ...p })}</span>
+      </a>
+      <div class="video__aviso" data-aviso tabindex="-1" hidden>
+        <p class="video__aviso-titulo">${fmt(t.avisoTitulo, p)}</p>
+        <p>${fmt(t.avisoTexto, p)} <a href="${ctx.url('cookies')}">${t.masCookies}</a>.</p>
+        <p class="video__aviso-acciones">
+          <button class="boton boton--acento" type="button" data-cargar>${t.cargar}</button>
+          <a class="boton boton--fantasma" href="${ext.pagina}" rel="noopener noreferrer external">${fmt(t.verEn, p)}</a>
+        </p>
+      </div>
+    </div>`;
+}
+
+function videoMeta(ctx, v) {
+  const t = ctx.t.videos;
+  const ext = videoCatalog.external(v);
+  const subs = LANGS.filter((l) => v.subtitulos && v.subtitulos[l]);
+  const audio = fmt(t.audio, { idioma: t.nombresIdioma[v.idiomaAudio] });
+  return html`<ul class="video__meta">
+    <li>${icon('reloj')}<span class="oculto">${t.duracion}: </span>${v.duracion}</li>
+    <li>${icon('calendario')}<span class="oculto">${t.publicado}: </span><time datetime="${v.fecha}">${i18n.formatDate(ctx.lang, v.fecha)}</time></li>
+    <li>${icon('audio')}${audio}${subs.length ? ` · ${fmt(t.subtitulos, { lista: subs.map((l) => l.toUpperCase()).join(', ') })}` : ''}</li>
+    ${ext ? html`<li class="video__externo">${fmt(t.externo, { proveedor: ext.proveedor })}</li>` : ''}
+  </ul>`;
+}
+
+function videoCard(ctx, v, { level = 'h2', featured = false } = {}) {
+  const heading = level === 'h3' ? html`<h3>${v.titulo[ctx.lang]}</h3>` : html`<h2>${v.titulo[ctx.lang]}</h2>`;
+  return html`<article class="video${featured ? ' video--destacado' : ''}" id="video-${v.id}">
+    ${videoFrame(ctx, v)}
+    <div class="video__texto">
+      ${heading}
+      <p>${v.descripcion[ctx.lang]}</p>
+      ${videoMeta(ctx, v)}
+    </div>
+  </article>`;
+}
+
+function videos(ctx) {
+  const t = ctx.t.videos;
+  const list = ctx.videos;
+  const main = videoCatalog.featured(list);
+  const rest = list.filter((v) => v !== main);
+  const soon = list.length < 3;
+  const body = html`${pageHead(ctx.t.nav.videos, t.titulo, t.intro)}
+  <section class="seccion">
+    <div class="contenedor">
+      ${main ? videoCard(ctx, main, { featured: true }) : html`<p class="entradilla">${t.vacio}</p>`}
+      ${rest.length || soon ? html`<div class="videos__rejilla">
+        ${rest.map((v) => videoCard(ctx, v))}
+        ${soon ? html`<aside class="video-proximo">
+          <span class="video-proximo__icono">${icon('camara')}</span>
+          <div>
+            <p class="etiqueta">${t.proximamenteEtiqueta}</p>
+            <h2>${t.proximamenteTitulo}</h2>
+            <p>${t.proximamenteTexto}</p>
+          </div>
+        </aside>` : ''}
+      </div>` : ''}
+    </div>
+  </section>`;
+  return layout(ctx, { title: ctx.t.nav.videos, description: t.descripcion, body });
 }
 
 /* ---------- Páginas ---------- */
 
 function inicio(ctx) {
   const c = ctx.content;
+  const t = ctx.t.inicio;
+  const video = videoCatalog.featured(ctx.videos);
   const body = html`
   <section class="portada">
     <div class="contenedor portada__rejilla">
@@ -185,62 +331,77 @@ function inicio(ctx) {
         <h1>${c.inicio.titular}</h1>
         <p class="portada__bajada">${c.inicio.bajada}</p>
         <p class="portada__acciones">
-          <a class="boton boton--acento" href="/historia">Conocer la historia</a>
-          <a class="boton boton--fantasma" href="/verificacion">Qué está verificado</a>
+          <a class="boton boton--acento" href="${ctx.url('historia')}">${t.botonHistoria}</a>
+          <a class="boton boton--fantasma" href="${ctx.url('verificacion')}">${t.botonVerificado}</a>
         </p>
       </div>
       <figure class="portada__dibujo">
-        <img src="/img/logo.png" width="380" height="363" alt="Logotipo de Eslabón Social: figuras humanas que sostienen juntas un corazón.">
-        <figcaption>Guayaquil <span aria-hidden="true">·····</span> Amberes</figcaption>
+        <img src="/img/logo.png" width="380" height="363" alt="${t.logoAlt}">
+        <figcaption>${t.ciudadA} <span aria-hidden="true">·····</span> ${t.ciudadB}</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="seccion seccion--ajustada" aria-label="Fechas y cifras clave">
+  <section class="seccion seccion--ajustada" aria-label="${t.cifrasAria}">
     <div class="contenedor">
       <ul class="cifras">
-        ${c.inicio.cifras.map((n) => html`<li class="cifra"><span class="cifra__valor">${n.valor}</span><span class="cifra__etiqueta">${n.etiqueta}</span>${badge(n.certeza)}</li>`)}
+        ${c.inicio.cifras.map((n) => html`<li class="cifra"><span class="cifra__valor">${n.valor}</span><span class="cifra__etiqueta">${n.etiqueta}</span>${badge(ctx, n.certeza)}</li>`)}
       </ul>
     </div>
   </section>
 
   <section class="seccion">
     <div class="contenedor">
-      <h2>En pocas palabras</h2>
+      <h2>${t.resumenTitulo}</h2>
       <div class="rejilla rejilla--3">
         ${c.inicio.resumen.map((r) => html`<article class="tarjeta"><h3>${r.titulo}</h3>${paragraphs(r.texto)}</article>`)}
       </div>
     </div>
   </section>
 
-  <section class="seccion seccion--tinte">
+  ${video ? html`<section class="seccion seccion--oscura" id="video">
+    <div class="contenedor video-portada">
+      <div class="video-portada__texto">
+        <p class="antetitulo antetitulo--claro">${t.videoAntetitulo}</p>
+        <h2>${t.videoTitulo}</h2>
+        <p>${t.videoTexto}</p>
+        <h3>${video.titulo[ctx.lang]}</h3>
+        <p>${video.descripcion[ctx.lang]}</p>
+        ${videoMeta(ctx, video)}
+        <p><a class="boton boton--fantasma" href="${ctx.url('videos')}">${t.videoTodos}</a></p>
+      </div>
+      ${videoFrame(ctx, video)}
+    </div>
+  </section>` : ''}
+
+  <section class="seccion${video ? '' : ' seccion--tinte'}">
     <div class="contenedor">
-      <h2>Áreas de trabajo</h2>
+      <h2>${t.areasTitulo}</h2>
       <p class="entradilla">${c.proyectos.intro.split(/\n{2,}/)[0]}</p>
       <div class="rejilla rejilla--4">
-        ${c.proyectos.areas.map((a) => html`<a class="tarjeta tarjeta--enlace" href="/proyectos#${a.id}">
+        ${c.proyectos.areas.map((a) => html`<a class="tarjeta tarjeta--enlace" href="${ctx.url('proyectos', a.id)}">
           <span class="tarjeta__icono">${icon(a.id)}</span>
           <h3>${a.titulo}</h3>
           <p>${a.resumen}</p>
-          <span class="tarjeta__mas">Ver detalle</span>
+          <span class="tarjeta__mas">${ctx.t.comun.verDetalle}</span>
         </a>`)}
       </div>
     </div>
   </section>
 
-  <section class="seccion">
+  <section class="seccion seccion--tinte">
     <div class="contenedor rejilla rejilla--2">
       <div>
-        <h2>Cómo leer este sitio</h2>
-        <p>Cada dato lleva una etiqueta que indica cuánto respaldo tiene en las fuentes públicas.</p>
+        <h2>${t.leerTitulo}</h2>
+        <p>${t.leerTexto}</p>
         <dl class="leyenda">
-          ${Object.entries(CERTEZA).map(([k, [, desc]]) => html`<div><dt>${badge(k)}</dt><dd>${desc}</dd></div>`)}
+          ${Object.entries(ctx.t.certeza).map(([k, x]) => html`<div><dt>${badge(ctx, k)}</dt><dd>${x.descripcion}</dd></div>`)}
         </dl>
       </div>
       <aside class="llamada">
-        <h2>¿Conoces la fundación?</h2>
-        <p>Si trabajas con ella, la visitaste o tienes un dato más reciente, ayúdanos a corregir y completar esta información.</p>
-        <p><a class="boton" href="/contacto">Enviar una corrección</a></p>
+        <h2>${t.llamadaTitulo}</h2>
+        <p>${t.llamadaTexto}</p>
+        <p><a class="boton boton--acento" href="${ctx.url('contacto')}">${t.llamadaBoton}</a></p>
       </aside>
     </div>
   </section>`;
@@ -249,18 +410,18 @@ function inicio(ctx) {
 
 function historia(ctx) {
   const h = ctx.content.historia;
-  const body = html`${pageHead('Historia', 'De una sola aula a una red de proyectos', h.intro)}
+  const body = html`${pageHead(ctx.t.nav.historia, ctx.t.historia.titulo, h.intro)}
   <section class="seccion">
     <div class="contenedor contenedor--estrecho">
       <ol class="linea">
         ${h.hitos.map((x) => html`<li class="hito">
           <p class="hito__fecha">${x.fecha}</p>
-          <div class="hito__cuerpo"><h2>${x.titulo}</h2>${paragraphs(x.texto)}${badge(x.certeza)}</div>
+          <div class="hito__cuerpo"><h2>${x.titulo}</h2>${paragraphs(x.texto)}${badge(ctx, x.certeza)}</div>
         </li>`)}
       </ol>
     </div>
   </section>`;
-  return layout(ctx, { title: 'Historia', description: firstSentence(h.intro), body });
+  return layout(ctx, { title: ctx.t.nav.historia, description: firstSentence(h.intro), body });
 }
 
 const initials = (name) => name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
@@ -268,17 +429,17 @@ const firstSentence = (t) => String(t).split(/\n/)[0].slice(0, 158);
 
 function personas(ctx) {
   const p = ctx.content.personas;
-  const body = html`${pageHead('Personas', 'Quiénes la fundaron y cómo se dirige', p.intro)}
+  const body = html`${pageHead(ctx.t.nav.personas, ctx.t.personas.titulo, p.intro)}
   <section class="seccion">
     <div class="contenedor">
-      <h2>Fundadores</h2>
+      <h2>${ctx.t.personas.fundadores}</h2>
       <div class="rejilla rejilla--3">
         ${p.fundadores.map((f) => html`<article class="tarjeta persona">
           <span class="persona__sigla" aria-hidden="true">${initials(f.nombre)}</span>
           <h3>${f.nombre}</h3>
           <p class="persona__rol">${f.rol}</p>
           ${paragraphs(f.texto)}
-          ${badge(f.certeza)}
+          ${badge(ctx, f.certeza)}
         </article>`)}
       </div>
     </div>
@@ -289,15 +450,15 @@ function personas(ctx) {
       <div class="tarjeta">${bullets(p.gobernanza.puntos, 'lista lista--marcas')}</div>
     </div>
   </section>`;
-  return layout(ctx, { title: 'Personas', description: firstSentence(p.intro), body });
+  return layout(ctx, { title: ctx.t.nav.personas, description: firstSentence(p.intro), body });
 }
 
 function proyectos(ctx) {
   const p = ctx.content.proyectos;
-  const body = html`${pageHead('Proyectos', 'Educación, salud, agricultura e intercambio', p.intro)}
+  const body = html`${pageHead(ctx.t.nav.proyectos, ctx.t.proyectos.titulo, p.intro)}
   <section class="seccion">
     <div class="contenedor">
-      <nav class="indice" aria-label="Áreas de trabajo">
+      <nav class="indice" aria-label="${ctx.t.proyectos.indiceAria}">
         ${p.areas.map((a) => html`<a href="#${a.id}">${a.titulo}</a>`)}
       </nav>
       ${p.areas.map((a) => html`<article class="area" id="${a.id}">
@@ -306,44 +467,45 @@ function proyectos(ctx) {
           <div><h2>${a.titulo}</h2><p class="entradilla">${a.resumen}</p></div>
         </div>
         <div class="rejilla rejilla--2">
-          <div>${paragraphs(a.texto)}${badge(a.certeza)}</div>
+          <div>${paragraphs(a.texto)}${badge(ctx, a.certeza)}</div>
           <div class="tarjeta">${bullets(a.puntos, 'lista lista--marcas')}</div>
         </div>
       </article>`)}
     </div>
   </section>`;
-  return layout(ctx, { title: 'Proyectos', description: firstSentence(p.intro), body });
+  return layout(ctx, { title: ctx.t.nav.proyectos, description: firstSentence(p.intro), body });
 }
 
 function financiamiento(ctx) {
   const f = ctx.content.financiamiento;
-  const body = html`${pageHead('Financiamiento', 'De dónde viene el dinero', f.intro)}
+  const t = ctx.t.financiamiento;
+  const body = html`${pageHead(ctx.t.nav.financiamiento, t.titulo, f.intro)}
   <section class="seccion">
     <div class="contenedor">
-      <h2>Fuentes de ingresos</h2>
+      <h2>${t.fuentes}</h2>
       <div class="rejilla rejilla--3">
-        ${f.fuentes.map((x) => html`<article class="tarjeta"><h3>${x.titulo}</h3>${paragraphs(x.texto)}${badge(x.certeza)}</article>`)}
+        ${f.fuentes.map((x) => html`<article class="tarjeta"><h3>${x.titulo}</h3>${paragraphs(x.texto)}${badge(ctx, x.certeza)}</article>`)}
       </div>
     </div>
   </section>
   <section class="seccion seccion--tinte" id="casita-belga">
     <div class="contenedor rejilla rejilla--2">
-      <div><p class="antetitulo">El motor propio</p><h2>${f.casitaBelga.titulo}</h2>${paragraphs(f.casitaBelga.texto)}</div>
-      <div class="tarjeta"><h3>Qué pagan sus ganancias</h3>${bullets(f.casitaBelga.puntos, 'lista lista--marcas')}</div>
+      <div><p class="antetitulo">${t.motor}</p><h2>${f.casitaBelga.titulo}</h2>${paragraphs(f.casitaBelga.texto)}</div>
+      <div class="tarjeta"><h3>${t.ganancias}</h3>${bullets(f.casitaBelga.puntos, 'lista lista--marcas')}</div>
     </div>
   </section>
   <section class="seccion" id="asunto-abierto">
     <div class="contenedor contenedor--estrecho">
       <aside class="nota nota--duda">
-        <p class="antetitulo">Asunto abierto ${badge('por-confirmar')}</p>
+        <p class="antetitulo">${t.asuntoAbierto} ${badge(ctx, 'por-confirmar')}</p>
         <h2>${f.asuntoAbierto.titulo}</h2>
         ${paragraphs(f.asuntoAbierto.texto)}
         ${bullets(f.asuntoAbierto.puntos)}
-        <p><a href="/verificacion#no-confundir">Ver las organizaciones de nombre parecido</a></p>
+        <p><a href="${ctx.url('verificacion', 'no-confundir')}">${t.verParecidas}</a></p>
       </aside>
     </div>
   </section>`;
-  return layout(ctx, { title: 'Financiamiento', description: firstSentence(f.intro), body });
+  return layout(ctx, { title: ctx.t.nav.financiamiento, description: firstSentence(f.intro), body });
 }
 
 function hostOf(url) {
@@ -354,42 +516,44 @@ const external = (url, label) => html`<a href="${url}" rel="noopener noreferrer 
 
 function presencia(ctx) {
   const c = ctx.content;
+  const t = ctx.t.presencia;
   const paises = [...new Set(c.lugares.map((l) => l.pais))];
   const propios = c.fuentes.filter((f) => /eslabonsocial\.|casitabelga\.be\/index/i.test(f.url));
-  const body = html`${pageHead('Presencia', 'Dónde trabaja y dónde encontrarla', 'La fundación ejecuta sus proyectos en Ecuador y recibe apoyo desde Bélgica. Aquí están los lugares que mencionan las fuentes y los sitios web de la propia organización.')}
+  const body = html`${pageHead(ctx.t.nav.presencia, t.titulo, t.intro)}
   <section class="seccion">
     <div class="contenedor rejilla rejilla--2">
       ${paises.map((pais) => html`<div>
         <h2>${pais}</h2>
-        ${c.lugares.filter((l) => l.pais === pais).map((l) => html`<article class="tarjeta tarjeta--lugar"><h3>${l.lugar}</h3><p>${l.texto}</p>${badge(l.certeza)}</article>`)}
+        ${c.lugares.filter((l) => l.pais === pais).map((l) => html`<article class="tarjeta tarjeta--lugar"><h3>${l.lugar}</h3><p>${l.texto}</p>${badge(ctx, l.certeza)}</article>`)}
       </div>`)}
     </div>
   </section>
   <section class="seccion seccion--tinte">
     <div class="contenedor">
-      <h2>Sitios web de la organización</h2>
-      <p class="entradilla">Estos enlaces llevan a páginas externas, administradas por la organización y no por este sitio.</p>
+      <h2>${t.sitiosTitulo}</h2>
+      <p class="entradilla">${t.sitiosTexto}</p>
       <div class="rejilla rejilla--3">
         ${propios.map((f) => html`<article class="tarjeta"><h3>${external(f.url)}</h3><p>${f.nota}</p><p class="etiqueta">${f.idioma}</p></article>`)}
       </div>
-      <p class="nota">No se encontraron cuentas confirmadas de Facebook, Instagram ni LinkedIn de la Fundación Eslabón Social. Si ves una cuenta con ese nombre, revisa primero la sección <a href="/verificacion#no-confundir">No confundir con</a>.</p>
+      <p class="nota">${rich(ctx, t.nota)}</p>
     </div>
   </section>`;
-  return layout(ctx, { title: 'Presencia', description: 'Lugares de trabajo en Ecuador y Bélgica, y sitios web de la Fundación Eslabón Social Ecuador.', body });
+  return layout(ctx, { title: ctx.t.nav.presencia, description: t.descripcion, body });
 }
 
 function verificacion(ctx) {
   const v = ctx.content.verificacion;
-  const body = html`${pageHead('Verificación', 'Qué está confirmado y qué no', v.intro)}
+  const t = ctx.t.verificacion;
+  const body = html`${pageHead(ctx.t.nav.verificacion, t.titulo, v.intro)}
   <section class="seccion">
     <div class="contenedor rejilla rejilla--2">
-      <article class="tarjeta tarjeta--ok"><h2>Lo que está confirmado</h2>${bullets(v.confirmado, 'lista lista--marcas')}</article>
-      <article class="tarjeta tarjeta--duda" id="por-confirmar"><h2>Lo que falta confirmar</h2>${bullets(v.porConfirmar, 'lista lista--dudas')}</article>
+      <article class="tarjeta tarjeta--ok"><h2>${t.confirmado}</h2>${bullets(v.confirmado, 'lista lista--marcas')}</article>
+      <article class="tarjeta tarjeta--duda" id="por-confirmar"><h2>${t.porConfirmar}</h2>${bullets(v.porConfirmar, 'lista lista--dudas')}</article>
     </div>
   </section>
   <section class="seccion seccion--tinte" id="como-verificar">
     <div class="contenedor">
-      <h2>Cómo verificarlo tú mismo</h2>
+      <h2>${t.comoVerificar}</h2>
       <ol class="pasos">
         ${v.comoVerificar.map((p) => html`<li class="tarjeta"><h3>${p.titulo}</h3><p>${p.texto}</p></li>`)}
       </ol>
@@ -397,28 +561,30 @@ function verificacion(ctx) {
   </section>
   <section class="seccion" id="no-confundir">
     <div class="contenedor">
-      <h2>No confundir con</h2>
+      <h2>${t.noConfundir}</h2>
       <div class="rejilla rejilla--2">
         ${v.noConfundir.map((n) => html`<article class="nota nota--duda"><h3>${n.nombre}</h3>${paragraphs(n.texto)}</article>`)}
       </div>
     </div>
   </section>`;
-  return layout(ctx, { title: 'Verificación', description: firstSentence(v.intro), body });
+  return layout(ctx, { title: ctx.t.nav.verificacion, description: firstSentence(v.intro), body });
 }
 
 function preguntas(ctx) {
-  const body = html`${pageHead('Preguntas frecuentes', 'Respuestas rápidas', 'Lo que más suele preguntarse sobre la fundación, respondido con lo que dicen las fuentes públicas.')}
+  const t = ctx.t.preguntas;
+  const body = html`${pageHead(ctx.t.nav.preguntas, t.titulo, t.intro)}
   <section class="seccion">
     <div class="contenedor contenedor--estrecho">
       ${ctx.content.preguntas.map((p) => html`<details class="pregunta"><summary>${p.pregunta}</summary><div>${paragraphs(p.respuesta)}</div></details>`)}
-      <p class="nota">¿No encuentras tu pregunta? Prueba el <a href="/buscar">buscador</a> o <a href="/contacto">escríbenos</a>.</p>
+      <p class="nota">${rich(ctx, t.nota)}</p>
     </div>
   </section>`;
-  return layout(ctx, { title: 'Preguntas frecuentes', description: 'Preguntas frecuentes sobre la Fundación Eslabón Social Ecuador (FUNESEC).', body });
+  return layout(ctx, { title: ctx.t.nav.preguntas, description: t.descripcion, body });
 }
 
 function fuentes(ctx) {
-  const body = html`${pageHead('Fuentes', 'De dónde sale esta información', 'Todo el contenido de este sitio proviene de estas páginas públicas. Los enlaces llevan a sitios externos, que pueden haber cambiado desde la última revisión.')}
+  const t = ctx.t.fuentes;
+  const body = html`${pageHead(ctx.t.nav.fuentes, t.titulo, t.intro)}
   <section class="seccion">
     <div class="contenedor contenedor--estrecho">
       <ol class="fuentes">
@@ -430,88 +596,88 @@ function fuentes(ctx) {
       </ol>
     </div>
   </section>`;
-  return layout(ctx, { title: 'Fuentes', description: 'Lista de fuentes públicas usadas en este sitio sobre la Fundación Eslabón Social Ecuador.', body });
+  return layout(ctx, { title: ctx.t.nav.fuentes, description: t.descripcion, body });
 }
-
-function field(errors, name) {
-  return errors[name] ? html`<p class="campo__error" id="error-${name}">${errors[name]}</p>` : '';
-}
-const aria = (errors, name) => (errors[name] ? raw(` aria-invalid="true" aria-describedby="error-${name}"`) : '');
 
 function contacto(ctx, { values = {}, errors = {}, sent = false } = {}) {
+  const t = ctx.t.contacto;
   const hasErrors = Object.keys(errors).length > 0;
-  const body = html`${pageHead('Contacto', 'Corrige o completa un dato', 'Este formulario llega a quienes mantienen este sitio informativo, no a la fundación. Úsalo para avisar de un error o compartir información más reciente.')}
+  const field = (name) => (errors[name] ? html`<p class="campo__error" id="error-${name}">${t.errores[name]}</p>` : '');
+  const aria = (name) => (errors[name] ? raw(` aria-invalid="true" aria-describedby="error-${name}"`) : '');
+  const body = html`${pageHead(ctx.t.nav.contacto, t.titulo, t.intro)}
   <section class="seccion">
     <div class="contenedor rejilla rejilla--2">
       <div>
-        ${sent ? html`<div class="alerta alerta--ok" role="status"><h2>Mensaje recibido</h2><p>Gracias. Revisaremos lo que nos enviaste y actualizaremos el sitio si corresponde.</p></div>` : ''}
-        ${hasErrors ? html`<div class="alerta alerta--error" role="alert"><h2>Revisa el formulario</h2><p>Hay campos por corregir. Están señalados abajo.</p></div>` : ''}
-        <form class="formulario" method="post" action="/contacto" novalidate data-contacto>
+        ${sent ? html`<div class="alerta alerta--ok" role="status"><h2>${t.enviadoTitulo}</h2><p>${t.enviadoTexto}</p></div>` : ''}
+        ${hasErrors ? html`<div class="alerta alerta--error" role="alert"><h2>${t.erroresTitulo}</h2><p>${t.erroresTexto}</p></div>` : ''}
+        <form class="formulario" method="post" action="${ctx.url('contacto')}" novalidate data-contacto data-llevas="${t.llevas}" data-enviando="${t.enviando}">
           ${csrfField(ctx)}
           <div class="campo">
-            <label for="nombre">Nombre</label>
-            <input id="nombre" name="nombre" type="text" required minlength="2" maxlength="80" autocomplete="name" value="${values.nombre || ''}"${aria(errors, 'nombre')}>
-            ${field(errors, 'nombre')}
+            <label for="nombre">${t.nombre}</label>
+            <input id="nombre" name="nombre" type="text" required minlength="2" maxlength="80" autocomplete="name" value="${values.nombre || ''}"${aria('nombre')}>
+            ${field('nombre')}
           </div>
           <div class="campo">
-            <label for="correo">Correo electrónico <span class="campo__opcional">(opcional)</span></label>
-            <input id="correo" name="correo" type="email" maxlength="120" autocomplete="email" inputmode="email" value="${values.correo || ''}"${aria(errors, 'correo')}>
-            <p class="campo__ayuda">Solo si quieres que te respondamos.</p>
-            ${field(errors, 'correo')}
+            <label for="correo">${t.correo} <span class="campo__opcional">${t.opcional}</span></label>
+            <input id="correo" name="correo" type="email" maxlength="120" autocomplete="email" inputmode="email" value="${values.correo || ''}"${aria('correo')}>
+            <p class="campo__ayuda">${t.correoAyuda}</p>
+            ${field('correo')}
           </div>
           <div class="campo">
-            <label for="tipo">Motivo</label>
-            <select id="tipo" name="tipo" required${aria(errors, 'tipo')}>
-              ${Object.entries(TIPOS).map(([k, l]) => html`<option value="${k}"${values.tipo === k ? raw(' selected') : ''}>${l}</option>`)}
+            <label for="tipo">${t.tipo}</label>
+            <select id="tipo" name="tipo" required${aria('tipo')}>
+              ${TIPOS.map((k) => html`<option value="${k}"${values.tipo === k ? raw(' selected') : ''}>${t.tipos[k]}</option>`)}
             </select>
-            ${field(errors, 'tipo')}
+            ${field('tipo')}
           </div>
           <div class="campo">
-            <label for="mensaje">Mensaje</label>
-            <textarea id="mensaje" name="mensaje" rows="7" required minlength="10" maxlength="2000"${aria(errors, 'mensaje')}>${values.mensaje || ''}</textarea>
-            <p class="campo__ayuda">Entre 10 y 2000 caracteres. Si puedes, incluye la fuente del dato.</p>
-            ${field(errors, 'mensaje')}
+            <label for="mensaje">${t.mensaje}</label>
+            <textarea id="mensaje" name="mensaje" rows="7" required minlength="10" maxlength="2000"${aria('mensaje')}>${values.mensaje || ''}</textarea>
+            <p class="campo__ayuda">${t.mensajeAyuda}</p>
+            ${field('mensaje')}
           </div>
           <div class="campo campo--trampa" aria-hidden="true">
-            <label for="empresa">No rellenes este campo</label>
+            <label for="empresa">${t.trampa}</label>
             <input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off">
           </div>
           <div class="campo campo--casilla">
-            <input id="acepto" name="acepto" type="checkbox" required${values.acepto ? raw(' checked') : ''}${aria(errors, 'acepto')}>
-            <label for="acepto">He leído la <a href="/privacidad">política de privacidad</a> y acepto que se guarde este mensaje.</label>
-            ${field(errors, 'acepto')}
+            <input id="acepto" name="acepto" type="checkbox" required${values.acepto ? raw(' checked') : ''}${aria('acepto')}>
+            <label for="acepto">${rich(ctx, t.acepto)}</label>
+            ${field('acepto')}
           </div>
-          <button class="boton" type="submit">Enviar mensaje</button>
+          <button class="boton" type="submit">${t.enviar}</button>
         </form>
       </div>
-      <aside>
+      <aside class="lateral">
         <div class="nota">
-          <h2>¿Quieres hablar con la fundación?</h2>
-          <p>Este sitio no la representa. Para donar, hacer voluntariado o pedir información oficial, usa los canales de la propia organización.</p>
-          <p><a href="/presencia">Ver sus sitios web</a></p>
+          <h2>${t.destinoTitulo}</h2>
+          <p>${t.destinoTexto}</p>
         </div>
         <div class="nota">
-          <h2>Qué pasa con tu mensaje</h2>
-          <p>Se guarda en el servidor de este sitio, sin tu dirección IP, y solo se usa para revisar el contenido. No se comparte con terceros.</p>
+          <h2>${t.fundacionTitulo}</h2>
+          <p>${t.fundacionTexto}</p>
+          <p><a href="${ctx.url('presencia')}">${t.fundacionEnlace}</a></p>
         </div>
       </aside>
     </div>
   </section>`;
-  return layout(ctx, { title: 'Contacto', description: 'Envía una corrección o un dato nuevo sobre la Fundación Eslabón Social Ecuador.', body });
+  return layout(ctx, { title: ctx.t.nav.contacto, description: t.descripcion, body });
 }
 
 function buscar(ctx, { query, results }) {
-  const body = html`${pageHead('Buscar', 'Buscar en el sitio', '')}
+  const t = ctx.t.buscar;
+  const count = results.length === 0 ? t.sinResultados : (results.length === 1 ? t.unResultado : t.variosResultados);
+  const body = html`${pageHead(ctx.t.nav.buscar, t.titulo, '')}
   <section class="seccion">
     <div class="contenedor contenedor--estrecho">
-      <form class="buscador" method="get" action="/buscar" role="search">
-        <label for="q">Palabra o frase</label>
+      <form class="buscador" method="get" action="${ctx.url('buscar')}" role="search">
+        <label for="q">${t.etiqueta}</label>
         <div class="buscador__fila">
-          <input id="q" name="q" type="search" maxlength="80" value="${query}" placeholder="Por ejemplo: salud, Casita Belga, 2008" autocomplete="off">
-          <button class="boton" type="submit">Buscar</button>
+          <input id="q" name="q" type="search" maxlength="80" value="${query}" placeholder="${t.ejemplo}" autocomplete="off">
+          <button class="boton" type="submit">${t.boton}</button>
         </div>
       </form>
-      ${query ? html`<p class="buscador__cuenta" role="status">${results.length === 0 ? `Sin resultados para «${query}». Prueba con otra palabra.` : `${results.length} ${results.length === 1 ? 'resultado' : 'resultados'} para «${query}»`}</p>` : ''}
+      ${query ? html`<p class="buscador__cuenta" role="status">${fmt(count, { n: results.length, q: query })}</p>` : ''}
       <ol class="resultados">
         ${results.map((r) => html`<li>
           <p class="etiqueta">${r.seccion}</p>
@@ -521,97 +687,103 @@ function buscar(ctx, { query, results }) {
       </ol>
     </div>
   </section>`;
-  return layout(ctx, { title: query ? `Buscar: ${query}` : 'Buscar', body, noindex: true });
+  return layout(ctx, { title: query ? fmt(t.tituloConsulta, { q: query }) : ctx.t.nav.buscar, body, noindex: true });
 }
 
-function cookies(ctx, { saved = false, themeNotice = false } = {}) {
-  const prefs = Boolean(ctx.consent && ctx.consent.preferencias);
-  const body = html`${pageHead('Cookies', 'Política de cookies', 'Este sitio usa muy pocas cookies, todas propias. Aquí se explica cuáles son y puedes cambiar tu elección cuando quieras.')}
+function cookies(ctx, { saved = false } = {}) {
+  const t = ctx.t.cookies;
+  const media = Boolean(ctx.consent && ctx.consent.multimedia);
+  const n = ctx.cookieNames;
+  const row = (name, tipo, uso, dur) => html`<tr><th scope="row">${name}</th><td>${tipo}</td><td>${uso}</td><td>${dur}</td></tr>`;
+  const code = (name) => html`<code>${name}</code>`;
+  const body = html`${pageHead(ctx.t.nav.cookies, t.titulo, t.intro)}
   <section class="seccion">
     <div class="contenedor contenedor--estrecho">
-      ${saved ? html`<div class="alerta alerta--ok" role="status"><h2>Preferencias guardadas</h2><p>Tu elección se aplicará durante 180 días o hasta que la cambies.</p></div>` : ''}
-      ${themeNotice ? html`<div class="alerta alerta--error" role="alert"><h2>Falta tu permiso</h2><p>Para recordar el tema claro u oscuro hay que activar las cookies de preferencias.</p></div>` : ''}
-      <h2>Tu elección</h2>
+      ${saved ? html`<div class="alerta alerta--ok" role="status"><h2>${t.guardadoTitulo}</h2><p>${t.guardadoTexto}</p></div>` : ''}
+      <h2>${t.eleccion}</h2>
       <form class="formulario" method="post" action="/cookies/consentimiento">
         ${csrfField(ctx)}
-        <input type="hidden" name="volver" value="/cookies?guardado=1">
+        <input type="hidden" name="volver" value="${ctx.url('cookies')}?guardado=1">
+        <input type="hidden" name="idioma" value="${ctx.lang}">
         <div class="opcion">
           <input id="necesarias" type="checkbox" checked disabled>
-          <label for="necesarias"><strong>Necesarias</strong> (siempre activas). Protegen los formularios y recuerdan tu elección sobre cookies.</label>
+          <label for="necesarias"><strong>${t.necesariasNombre}</strong> ${t.necesariasTexto}</label>
         </div>
         <div class="opcion">
-          <input id="preferencias" name="preferencias" type="checkbox"${prefs ? raw(' checked') : ''}>
-          <label for="preferencias"><strong>Preferencias</strong>. Recuerdan si elegiste el tema claro u oscuro.</label>
+          <input id="funcionales" type="checkbox" checked disabled>
+          <label for="funcionales"><strong>${t.funcionalesNombre}</strong> ${t.funcionalesTexto}</label>
         </div>
-        <button class="boton" type="submit" name="accion" value="guardar">Guardar mi elección</button>
+        <div class="opcion">
+          <input id="multimedia" name="multimedia" type="checkbox"${media ? raw(' checked') : ''}>
+          <label for="multimedia"><strong>${t.multimediaNombre}</strong>. ${t.multimediaTexto}</label>
+        </div>
+        <button class="boton" type="submit" name="accion" value="guardar">${t.guardar}</button>
       </form>
 
-      <h2>Cookies que usa este sitio</h2>
-      <div class="tabla-envoltura">
+      <h2>${t.tablaTitulo}</h2>
+      <div class="tabla-envoltura" tabindex="0" role="region" aria-label="${t.tablaTitulo}">
         <table class="tabla">
-          <thead><tr><th scope="col">Cookie</th><th scope="col">Tipo</th><th scope="col">Para qué sirve</th><th scope="col">Duración</th></tr></thead>
+          <thead><tr><th scope="col">${t.colCookie}</th><th scope="col">${t.colTipo}</th><th scope="col">${t.colUso}</th><th scope="col">${t.colDuracion}</th></tr></thead>
           <tbody>
-            <tr><td><code>${ctx.cookieNames.csrf}</code></td><td>Necesaria</td><td>Protege los formularios contra envíos falsificados desde otros sitios.</td><td>Sesión del navegador</td></tr>
-            <tr><td><code>${ctx.cookieNames.consent}</code></td><td>Necesaria</td><td>Guarda tu elección sobre las cookies para no volver a preguntarte.</td><td>180 días</td></tr>
-            <tr><td><code>${ctx.cookieNames.theme}</code></td><td>Preferencias</td><td>Recuerda el tema claro u oscuro. Solo se crea si das permiso.</td><td>180 días</td></tr>
+            ${row(code(n.csrf), t.tipoNecesaria, t.usoCsrf, t.durSesion)}
+            ${row(code(n.consent), t.tipoNecesaria, t.usoConsent, t.dur180)}
+            ${row(code(n.theme), t.tipoFuncional, t.usoTema, t.dur180)}
+            ${row(code(n.lang), t.tipoFuncional, t.usoIdioma, t.dur180)}
+            ${row(t.nombreTerceros, t.tipoOpcional, t.usoTerceros, t.durTerceros)}
           </tbody>
         </table>
       </div>
 
-      <h2>Lo que este sitio no hace</h2>
-      ${bullets([
-        'No usa cookies de publicidad ni de redes sociales.',
-        'No usa herramientas de analítica ni rastrea tu navegación.',
-        'No carga recursos de terceros: tipografías, guiones e imágenes salen de este mismo servidor.',
-      ], 'lista lista--marcas')}
-      <p>Todas las cookies se envían solo a este sitio, no son legibles por guiones de la página y, en producción, viajan únicamente por conexión cifrada. También puedes borrarlas desde la configuración de tu navegador.</p>
+      <h2>${t.noHaceTitulo}</h2>
+      ${bullets(t.noHace, 'lista lista--marcas')}
+      <p>${t.cierre}</p>
     </div>
   </section>`;
-  return layout(ctx, { title: 'Cookies', description: 'Qué cookies usa este sitio y cómo cambiar tu elección.', body });
+  return layout(ctx, { title: ctx.t.nav.cookies, description: t.descripcion, body });
 }
 
 function privacidad(ctx) {
-  const contacto = ctx.contactEmail
-    ? html`escribiendo a <a href="mailto:${ctx.contactEmail}">${ctx.contactEmail}</a> o por el <a href="/contacto">formulario de contacto</a>`
-    : html`por el <a href="/contacto">formulario de contacto</a>`;
-  const body = html`${pageHead('Privacidad', 'Política de privacidad', 'Este sitio recoge la menor cantidad de datos posible. Aquí se explica qué se guarda y qué puedes pedir.')}
+  const t = ctx.t.privacidad;
+  const contact = ctx.contactEmail
+    ? rich(ctx, t.contactoConCorreo, { correo: html`<a href="mailto:${ctx.contactEmail}">${ctx.contactEmail}</a>` })
+    : rich(ctx, t.contactoSinCorreo);
+  const body = html`${pageHead(ctx.t.nav.privacidad, t.titulo, t.intro)}
   <section class="seccion">
     <div class="contenedor contenedor--estrecho prosa">
-      <h2>Quién es responsable</h2>
-      <p>Este es un sitio informativo independiente. No pertenece a la Fundación Eslabón Social Ecuador ni la representa. Los responsables del sitio son quienes lo mantienen, y puedes contactarlos ${contacto}.</p>
-      <h2>Qué datos se recogen</h2>
-      ${bullets([
-        'Formulario de contacto: tu nombre, tu correo si decides darlo, el motivo y el texto del mensaje, junto con la fecha de envío.',
-        'Cookies: solo las descritas en la política de cookies.',
-        'Registros técnicos: el servidor puede anotar la fecha y la página pedida para detectar fallos y abusos. No se guarda tu dirección IP junto a los mensajes.',
-      ])}
-      <h2>Para qué se usan</h2>
-      <p>Los mensajes se usan únicamente para corregir o completar el contenido del sitio y, si dejaste tu correo, para responderte. No se venden ni se comparten con terceros, y no se usan para publicidad.</p>
-      <h2>Cuánto tiempo se guardan</h2>
-      <p>Los mensajes se conservan mientras sirvan para revisar el contenido y se eliminan cuando dejan de ser necesarios o cuando lo pidas.</p>
-      <h2>Tus derechos</h2>
-      <p>Puedes pedir acceso a tus datos, su corrección o su eliminación, y oponerte a su uso, conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador. Para ejercerlos, contáctanos ${contacto}.</p>
-      <h2>Enlaces externos</h2>
-      <p>Este sitio enlaza a páginas de terceros, como las de la propia fundación. Esas páginas tienen sus propias políticas, que este sitio no controla.</p>
-      <p class="nota">Más detalles sobre las cookies en la <a href="/cookies">política de cookies</a>.</p>
+      <h2>${t.responsableTitulo}</h2>
+      <p>${t.responsableTexto} ${contact}</p>
+      <h2>${t.datosTitulo}</h2>
+      ${bullets(t.datos)}
+      <h2>${t.usoTitulo}</h2>
+      <p>${t.usoTexto}</p>
+      <h2>${t.plazoTitulo}</h2>
+      <p>${t.plazoTexto}</p>
+      <h2>${t.videosTitulo}</h2>
+      <p>${t.videosTexto}</p>
+      <h2>${t.derechosTitulo}</h2>
+      <p>${t.derechosTexto} ${contact}</p>
+      <h2>${t.enlacesTitulo}</h2>
+      <p>${t.enlacesTexto}</p>
+      <p class="nota">${rich(ctx, t.nota)}</p>
     </div>
   </section>`;
-  return layout(ctx, { title: 'Privacidad', description: 'Qué datos recoge este sitio informativo y cómo se usan.', body });
+  return layout(ctx, { title: ctx.t.nav.privacidad, description: t.descripcion, body });
 }
 
-function error(ctx, { status, title, message }) {
+function error(ctx, { status }) {
+  const e = ctx.t.errores[status] || ctx.t.errores.generico;
   const body = html`<section class="seccion error">
     <div class="contenedor contenedor--estrecho">
       <p class="error__codigo">${status}</p>
-      <h1>${title}</h1>
-      <p>${message}</p>
-      <p><a class="boton" href="/">Ir al inicio</a> <a class="boton boton--secundario" href="/buscar">Buscar en el sitio</a></p>
+      <h1>${e.titulo}</h1>
+      <p>${e.mensaje}</p>
+      <p class="error__acciones"><a class="boton" href="${ctx.url('inicio')}">${ctx.t.comun.irInicio}</a> <a class="boton boton--secundario" href="${ctx.url('buscar')}">${ctx.t.comun.buscarSitio}</a></p>
     </div>
   </section>`;
-  return layout(ctx, { title, body, noindex: true });
+  return layout(ctx, { title: e.titulo, body, noindex: true });
 }
 
 module.exports = {
-  NAV, FOOT, inicio, historia, personas, proyectos, financiamiento, presencia,
-  verificacion, preguntas, fuentes, contacto, buscar, cookies, privacidad, error,
+  NAV, FOOT, inicio, historia, personas, proyectos, financiamiento, presencia, verificacion,
+  videos, preguntas, fuentes, contacto, buscar, cookies, privacidad, error,
 };

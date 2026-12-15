@@ -6,7 +6,9 @@ const crypto = require('node:crypto');
 const config = require('./config');
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
-const TIPOS = { correccion: 'Corregir un dato', aporte: 'Aportar información nueva', otro: 'Otro motivo' };
+// Las etiquetas visibles de cada motivo están en locales/*.json (contacto.tipos).
+const TIPOS = ['correccion', 'aporte', 'otro'];
+const IDIOMAS = ['es', 'en', 'nl'];
 
 const file = () => path.join(config.dataDir, 'mensajes.jsonl');
 
@@ -19,6 +21,8 @@ function clean(value, max) {
     .slice(0, max);
 }
 
+/** Devuelve los datos limpios y, por cada campo con problema, errors[campo] = true.
+ *  El texto del error se elige después según el idioma (locales: contacto.errores). */
 function validate(body) {
   const data = {
     nombre: clean(body.nombre, 200).replace(/\s+/g, ' '),
@@ -28,17 +32,17 @@ function validate(body) {
     acepto: body.acepto === 'on' || body.acepto === true,
   };
   const errors = {};
-  if (data.nombre.length < 2 || data.nombre.length > 80) errors.nombre = 'Escribe tu nombre (entre 2 y 80 caracteres).';
+  if (data.nombre.length < 2 || data.nombre.length > 80) errors.nombre = true;
   if (data.correo && (data.correo.length > 120 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(data.correo))) {
-    errors.correo = 'Revisa el correo: no parece válido. Puedes dejarlo vacío.';
+    errors.correo = true;
   }
-  if (!Object.hasOwn(TIPOS, data.tipo)) errors.tipo = 'Elige un motivo de la lista.';
-  if (data.mensaje.length < 10 || data.mensaje.length > 2000) errors.mensaje = 'El mensaje debe tener entre 10 y 2000 caracteres.';
-  if (!data.acepto) errors.acepto = 'Para enviar el mensaje debes aceptar la política de privacidad.';
+  if (!TIPOS.includes(data.tipo)) errors.tipo = true;
+  if (data.mensaje.length < 10 || data.mensaje.length > 2000) errors.mensaje = true;
+  if (!data.acepto) errors.acepto = true;
   return { data, errors, ok: Object.keys(errors).length === 0 };
 }
 
-async function save(data) {
+async function save(data, idioma) {
   await fs.promises.mkdir(config.dataDir, { recursive: true, mode: 0o700 });
   const stat = await fs.promises.stat(file()).catch(() => null);
   if (stat && stat.size > MAX_FILE_BYTES) {
@@ -49,6 +53,7 @@ async function save(data) {
   const record = {
     id: crypto.randomUUID(),
     fecha: new Date().toISOString(),
+    idioma: IDIOMAS.includes(idioma) ? idioma : 'es',
     nombre: data.nombre,
     correo: data.correo,
     tipo: data.tipo,

@@ -2,15 +2,15 @@
   {
     "id": "presentacion",
     "tipo": "archivo",
-    "archivo": "/videos/presentacion.mp4",
-    "poster": "/videos/presentacion.jpg",
+    "archivo": "/media/presentacion.mp4",
+    "poster": "/media/presentacion.jpg",
     "duracion": "0:42",
     "fecha": "2026-11",
     "idiomaAudio": "es",
     "subtitulos": {
-      "es": "/videos/presentacion.es.vtt",
-      "en": "/videos/presentacion.en.vtt",
-      "nl": "/videos/presentacion.nl.vtt"
+      "es": "/media/presentacion.es.vtt",
+      "en": "/media/presentacion.en.vtt",
+      "nl": "/media/presentacion.nl.vtt"
     },
     "destacado": true,
     "titulo": {
