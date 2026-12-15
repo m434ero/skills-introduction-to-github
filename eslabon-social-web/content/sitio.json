@@ -4,8 +4,8 @@
     "sigla": "FUNESEC",
     "lema": "Un enlace entre Guayaquil y Bélgica para la educación, la salud y el campo",
     "descripcion": "Información independiente sobre la Fundación Eslabón Social Ecuador (FUNESEC): su historia, proyectos en Guayaquil, financiamiento y qué falta por confirmar.",
-    "aviso": "Este es un sitio informativo independiente y no oficial, sin relación con la Fundación Eslabón Social Ecuador. Se elaboró solo con fuentes públicas, que se citan al final.",
-    "actualizado": "2026-11-10"
+    "aviso": "Versión preliminar preparada con fuentes públicas para la revisión de Eslabón Social. Los datos marcados como pendientes se confirmarán con la fundación antes de su publicación oficial.",
+    "actualizado": "2026-12-15"
   },
   "inicio": {
     "titular": "Fundación Eslabón Social Ecuador: qué es y qué se sabe",
@@ -295,8 +295,8 @@
   },
   "preguntas": [
     {
-      "pregunta": "¿Este es el sitio oficial de la fundación?",
-      "respuesta": "No. Es un sitio informativo independiente, hecho con fuentes públicas. El sitio oficial de la rama belga es eslabonsocial.be, en neerlandés."
+      "pregunta": "¿Es esta la página oficial de la fundación?",
+      "respuesta": "Todavía no. Es una versión preliminar, preparada con fuentes públicas para que Eslabón Social la revise. Cuando la fundación apruebe el contenido y confirme los datos pendientes, se publicará como su sitio oficial. Mientras tanto, el sitio oficial de la rama belga es eslabonsocial.be, en neerlandés."
     },
     {
       "pregunta": "¿Qué significa la sigla FUNESEC?",

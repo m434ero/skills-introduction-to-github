@@ -1,0 +1,27 @@
+[
+  {
+    "id": "presentacion",
+    "tipo": "archivo",
+    "archivo": "/videos/presentacion.mp4",
+    "poster": "/videos/presentacion.jpg",
+    "duracion": "0:42",
+    "fecha": "2026-11",
+    "idiomaAudio": "es",
+    "subtitulos": {
+      "es": "/videos/presentacion.es.vtt",
+      "en": "/videos/presentacion.en.vtt",
+      "nl": "/videos/presentacion.nl.vtt"
+    },
+    "destacado": true,
+    "titulo": {
+      "es": "Qué hace Eslabón Social",
+      "en": "What Eslabón Social does",
+      "nl": "Wat Eslabón Social doet"
+    },
+    "descripcion": {
+      "es": "Un resumen de 42 segundos de su trabajo en educación, salud y agricultura en Guayaquil. Narración generada con inteligencia artificial.",
+      "en": "A 42-second overview of its work in education, health and farming in Guayaquil. AI-generated narration.",
+      "nl": "Een overzicht van 42 seconden van het werk in onderwijs, gezondheid en landbouw in Guayaquil. Vertelstem gegenereerd met artificiële intelligentie."
+    }
+  }
+]

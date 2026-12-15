@@ -1,0 +1,404 @@
+{
+  "meta": {
+    "nombre": "Fundación Eslabón Social Ecuador",
+    "sigla": "FUNESEC",
+    "lema": "A link between Guayaquil and Belgium for education, health and farming",
+    "descripcion": "Independent information on Fundación Eslabón Social Ecuador (FUNESEC): its history, its projects in Guayaquil, its funding and what is still unconfirmed.",
+    "aviso": "Preliminary version prepared from public sources for review by Eslabón Social. Data marked as pending will be confirmed with the foundation before official publication.",
+    "actualizado": "2026-12-15"
+  },
+  "inicio": {
+    "titular": "Fundación Eslabón Social Ecuador: what it is and what is known",
+    "bajada": "FUNESEC is a non-profit organisation based in Guayaquil that works in education, health and agriculture. It is supported by a sister association in Belgium. This site brings together what public sources say and points out what has yet to be confirmed.",
+    "cifras": [
+      {
+        "valor": "2005",
+        "etiqueta": "The Casita Belga is built, a guesthouse that funds the projects",
+        "certeza": "confirmado"
+      },
+      {
+        "valor": "2008",
+        "etiqueta": "The Belgian branch, vzw Eslabonsocial België, is founded in March",
+        "certeza": "confirmado"
+      },
+      {
+        "valor": "2011",
+        "etiqueta": "The first health centre opens, offering free medical care",
+        "certeza": "confirmado"
+      },
+      {
+        "valor": "2",
+        "etiqueta": "Health centres, one urban and one rural, according to later sources",
+        "certeza": "confirmado"
+      }
+    ],
+    "resumen": [
+      {
+        "titulo": "What it is",
+        "texto": "Fundación Eslabón Social Ecuador (FUNESEC) is a non-profit organisation based in Guayaquil. It works in poor neighbourhoods of the city, especially Jardín del Salado, and in nearby rural areas.\n\nIts name explains its idea: \"eslabón\" means \"link\", and it aims to be the link between its members in Belgium, \"the North\", and its Ecuadorian friends, \"the South\"."
+      },
+      {
+        "titulo": "How it works",
+        "texto": "It operates through two branches. The Ecuadorian foundation carries out the projects in Guayaquil and sets their priorities, while the Belgian association vzw Eslabonsocial België raises funds and recruits volunteers.\n\nSo as not to depend on Belgian aid forever, the foundation created its own income-generating projects. The main one is the Casita Belga, a guesthouse in Guayaquil."
+      },
+      {
+        "titulo": "Why verification matters",
+        "texto": "Most of the available sources are several years old, and it was not possible to confirm whether the foundation is still active today or who sits on its current board. There are also other organisations with similar names.\n\nThat is why every piece of information on this site states its level of certainty. Before donating, collaborating or citing this information, it is advisable to check the official registers and contact the organisation directly."
+      }
+    ]
+  },
+  "historia": {
+    "intro": "The foundation's story begins with a journey and with a question to the community about what it needed most. What follows is based mainly on sources from the organisation itself in Belgium and on the Casita Belga web pages.",
+    "hitos": [
+      {
+        "fecha": "The beginnings",
+        "titulo": "A journey to a neighbourhood in Guayaquil",
+        "texto": "Guy Mennen travelled to Guayaquil with young Latin Americans, mostly Ecuadorians, and arrived in a poor neighbourhood of the city. The Belgian source spells its name \"Christelconsuelo\", a doubtful spelling that is probably a transcription; the local name could not be identified.",
+        "certeza": "fuente-unica"
+      },
+      {
+        "fecha": "Early years",
+        "titulo": "From a single classroom to a school",
+        "texto": "The need the community mentioned most was education. A plot of land was bought and work began with a single classroom, which grew into a kindergarten and primary school. Later, construction of a proper school building began.",
+        "certeza": "confirmado"
+      },
+      {
+        "fecha": "2005",
+        "titulo": "The Casita Belga is born",
+        "texto": "Henry Bolaños and Guy Mennen founded the Casita Belga, a guesthouse in Guayaquil. Its profits go towards supporting the foundation's projects.",
+        "certeza": "confirmado"
+      },
+      {
+        "fecha": "March 2008",
+        "titulo": "The Belgian branch is founded",
+        "texto": "People who had visited the projects in Ecuador founded the association vzw Eslabonsocial België in Belgium. Since then it has raised funds and recruited volunteers for the foundation in Guayaquil.",
+        "certeza": "confirmado"
+      },
+      {
+        "fecha": "2011",
+        "titulo": "First health centre",
+        "texto": "The foundation's first health centre opened, offering free medical care. It was a step towards meeting another basic need of the neighbourhoods, in addition to education.",
+        "certeza": "confirmado"
+      },
+      {
+        "fecha": "Following years",
+        "titulo": "Two health centres",
+        "texto": "Later sources refer to two health centres, one in an urban area and one in a rural area. The exact date the second one opened was not found.",
+        "certeza": "confirmado"
+      },
+      {
+        "fecha": "November 2026",
+        "titulo": "Current situation unconfirmed",
+        "texto": "Most public sources are several years old. It was not possible to confirm whether the foundation is still active today, who sits on its board or what its exact address is.",
+        "certeza": "por-confirmar"
+      }
+    ]
+  },
+  "personas": {
+    "intro": "A Spanish-language page of the Casita Belga names three people as founders of \"a development project in the poorest neighbourhoods of Guayaquil\". There is little public information about their current role.",
+    "fundadores": [
+      {
+        "nombre": "Guy Mennen",
+        "rol": "Co-founder and president of the Belgian association",
+        "texto": "He is a priest of the Diocese of Antwerp, in Belgium, and chairs the Belgian association vzw Eslabonsocial België. Together with Henry Bolaños he founded the Casita Belga. A business directory lists him as the foundation's main contact and legal representative.",
+        "certeza": "confirmado"
+      },
+      {
+        "nombre": "Henry Bolaños Rentería",
+        "rol": "Co-founder",
+        "texto": "He is listed among the founders of the project in Guayaquil. With Guy Mennen he founded the Casita Belga in 2005, the guesthouse that helps fund the projects.",
+        "certeza": "confirmado"
+      },
+      {
+        "nombre": "Lutgart Lambert",
+        "rol": "Co-founder",
+        "texto": "The Spanish-language page of the Casita Belga names her as a co-founder. Her current role in the organisation is not recorded in the sources reviewed.",
+        "certeza": "fuente-unica"
+      }
+    ],
+    "gobernanza": {
+      "titulo": "Who decides",
+      "texto": "According to the organisation's sources, decisions about the projects are made in Ecuador. The board of the Ecuadorian foundation is mostly Ecuadorian, and Belgium provides support and funds.",
+      "puntos": [
+        "The board of the Ecuadorian foundation is mostly Ecuadorian; the president and the financial officer are Ecuadorian.",
+        "The foundation in Guayaquil sets the projects' priorities.",
+        "The Belgian association provides support, funds and volunteers.",
+        "The names of the current board members were not found."
+      ]
+    }
+  },
+  "proyectos": {
+    "intro": "The foundation works in three areas in Ecuador: education, health and agriculture. In addition, trips and internships are organised from Belgium so that people can see the projects first-hand.",
+    "areas": [
+      {
+        "id": "educacion",
+        "titulo": "Education",
+        "resumen": "Education has been the foundation's main focus since its beginnings.",
+        "texto": "It all started with a single classroom, because the community identified education as its greatest need. Today the sources describe a kindergarten and a primary school, with an active parents' group.\n\nThe foundation also offers technical and vocational training for young people from the neighbourhoods, where youth unemployment is high. Pupils receive a daily meal.",
+        "puntos": [
+          "Kindergarten and primary school, with a parents' group.",
+          "Technical and vocational training for young people from the neighbourhoods.",
+          "A daily meal for pupils."
+        ],
+        "certeza": "confirmado"
+      },
+      {
+        "id": "salud",
+        "titulo": "Health",
+        "resumen": "The foundation provides medical care and health education free of charge.",
+        "texto": "The first health centre opened in 2011, offering free medical care. Later sources mention two centres, one in an urban area and one in a rural area.\n\nBesides consultations, the foundation provides health education on topics such as diarrhoea and contraception, also free of charge.",
+        "puntos": [
+          "Free medical care.",
+          "Two health centres, in an urban and a rural area.",
+          "Free health education, for example on diarrhoea and contraception."
+        ],
+        "certeza": "confirmado"
+      },
+      {
+        "id": "agricultura",
+        "titulo": "Agriculture",
+        "resumen": "The foundation supports farming families in rural areas near Guayaquil with irrigation water.",
+        "texto": "In rural areas near Guayaquil, the foundation works on supplying irrigation water. According to the sources, it supports around twenty farming families.",
+        "puntos": [
+          "Supply of irrigation water.",
+          "Support for around twenty farming families."
+        ],
+        "certeza": "confirmado"
+      },
+      {
+        "id": "intercambio",
+        "titulo": "Exchange with Belgium",
+        "resumen": "Trips and internships are organised from Belgium so that people can get to know the projects in Ecuador.",
+        "texto": "The Belgian branch organises immersion trips to Ecuador and offers internships for students. The Belgian association itself was started by people who had visited the projects.\n\nOne source also mentions a volunteer house linked to the organisation, without giving further details.",
+        "puntos": [
+          "Immersion trips to Ecuador.",
+          "Internships for students.",
+          "A volunteer house, according to a single source."
+        ],
+        "certeza": "confirmado"
+      }
+    ]
+  },
+  "financiamiento": {
+    "intro": "The foundation knows that Belgian aid will not last indefinitely. That is why it combines donations from Belgium with its own income-generating projects in Guayaquil.",
+    "fuentes": [
+      {
+        "titulo": "Casita Belga",
+        "texto": "The guesthouse in Guayaquil, opened in 2005, is the main income-generating project. Its profits cover the projects' basic costs.",
+        "certeza": "confirmado"
+      },
+      {
+        "titulo": "Donations from Belgium",
+        "texto": "The Belgian association collects donations, which are tax-deductible in Belgium. It also receives support from the province of Antwerp and from the municipalities of Puurs-Sint-Amands, Wommelgem and Borsbeek.",
+        "certeza": "confirmado"
+      },
+      {
+        "titulo": "Belgian companies",
+        "texto": "The Belgian firm Buysse & Partners mentions the organisation in its social responsibility section. No details are available on the type or amount of support.",
+        "certeza": "fuente-unica"
+      }
+    ],
+    "casitaBelga": {
+      "titulo": "The Casita Belga",
+      "texto": "The Casita Belga is a guesthouse in Guayaquil founded in 2005 by Henry Bolaños and Guy Mennen. It was set up so that the projects would have their own income and not depend solely on aid from Belgium.\n\nBesides providing funding, it serves as an employment project for local residents.",
+      "puntos": [
+        "Its profits pay the teachers.",
+        "They cover the projects' water and electricity.",
+        "They pay for medication.",
+        "They ensure a good daily meal for pupils.",
+        "It provides jobs for local residents."
+      ]
+    },
+    "asuntoAbierto": {
+      "titulo": "A contribution to be clarified: Grupo Campana",
+      "texto": "The impact page of Grupo Campana, a Guayaquil real estate group chaired by Pablo Campana, a former Minister of Production and Foreign Trade, reports a contribution of USD 414,821.88. According to that page, the money comes from profits on real estate projects and was allocated \"for the development of social works through Fundación Eslabón Social\". It gives no date or breakdown.\n\nIt was not possible to confirm whether that contribution relates to Fundación Eslabón Social Ecuador (FUNESEC) or to another Guayaquil entity called Fundación Eslabón, created in 2020. Until more information is available, this site does not attribute the contribution to either of them.",
+      "puntos": [
+        "The reported amount is USD 414,821.88, with no date or breakdown.",
+        "There is another entity in Guayaquil, Fundación Eslabón, created in 2020; it is not known whether the two are related.",
+        "Pablo Campana has said that his group draws on capital from Belgium, the Netherlands and Germany. This is a coincidence worth checking, not proof of a link.",
+        "The most direct way to clarify this is to ask Grupo Campana and both foundations."
+      ]
+    }
+  },
+  "lugares": [
+    {
+      "pais": "Ecuador",
+      "lugar": "Guayaquil, Jardín del Salado",
+      "texto": "Guayaquil is the foundation's base. Its main neighbourhood of work is Jardín del Salado, where unemployment is high, especially among young people. A business directory gives the address \"Solar 13, Guayaquil\", which is incomplete.",
+      "certeza": "confirmado"
+    },
+    {
+      "pais": "Ecuador",
+      "lugar": "Rural areas near Guayaquil",
+      "texto": "This is where the irrigation water project, which supports around twenty farming families, and one of the health centres are located.",
+      "certeza": "confirmado"
+    },
+    {
+      "pais": "Belgium",
+      "lugar": "Wommelgem, province of Antwerp",
+      "texto": "Several sources link the Belgian association with Wommelgem, where an address on Torenstraat is listed. The municipality is among the organisation's supporters.",
+      "certeza": "fuente-unica"
+    },
+    {
+      "pais": "Belgium",
+      "lugar": "Puurs-Sint-Amands, province of Antwerp",
+      "texto": "The most recent official website of the Belgian branch gives its registered office as Puurs-Sint-Amands. This municipality also supports the organisation, as do Borsbeek and the province of Antwerp.",
+      "certeza": "confirmado"
+    }
+  ],
+  "verificacion": {
+    "intro": "This site separates what is well supported from what remains open. Research was completed in November 2026, and no photographs of the projects were obtained.",
+    "confirmado": [
+      "Fundación Eslabón Social Ecuador (FUNESEC) is a non-profit organisation based in Guayaquil.",
+      "It works in education, health and agriculture, mainly in Jardín del Salado and in nearby rural areas.",
+      "It has a sister association in Belgium, vzw Eslabonsocial België, founded in March 2008.",
+      "Guy Mennen, a priest of the Diocese of Antwerp, is a co-founder and chairs the Belgian association.",
+      "The Casita Belga, opened in 2005, funds part of the projects with its profits.",
+      "The first health centre opened in 2011, offering free medical care."
+    ],
+    "porConfirmar": [
+      "Whether the foundation is still active today: most sources are several years old.",
+      "Who sits on the current board of the Ecuadorian foundation.",
+      "The exact address in Guayaquil; the one listed in a business directory is incomplete.",
+      "The real name of the first neighbourhood, which the Belgian source spells \"Christelconsuelo\".",
+      "Which entity the USD 414,821.88 contribution reported by Grupo Campana refers to.",
+      "The current role of co-founder Lutgart Lambert."
+    ],
+    "comoVerificar": [
+      {
+        "titulo": "MIES register",
+        "texto": "The MIES (Ecuador's Ministry of Economic and Social Inclusion) keeps the register of social organisations. It can be used to check whether the foundation is registered and in good standing."
+      },
+      {
+        "titulo": "RUC lookup at the SRI",
+        "texto": "The RUC (Ecuador's taxpayer number) lookup of the SRI (Ecuador's tax authority) shows whether the organisation has an active tax registration and what its declared address is."
+      },
+      {
+        "titulo": "Direct contact",
+        "texto": "The official website of the Belgian branch, eslabonsocial.be, is the clearest way to get in touch. It can be used to ask about the current situation and the board in Ecuador."
+      },
+      {
+        "titulo": "Compare names and documents",
+        "texto": "Before donating or citing any information, it is advisable to check the full name and the acronym FUNESEC. This avoids confusing it with other foundations with similar names."
+      }
+    ],
+    "noConfundir": [
+      {
+        "nombre": "Fundación Eslabón (Guayaquil, 2020)",
+        "texto": "This is a different entity, created on 2 March 2020 by resolution MIES-CZ-8-DDG2-2020-0031-R and domiciled in Guayaquil. It reports social, educational, communications, health and construction programmes, and its visible activity consists of biblical musicals such as El abrazo del Padre (2018) and De Rey a Rey (2024). It uses the website fundacioneslabon.com and the Instagram account @fundacion_eslabon; it was not possible to confirm whether it has any connection with FUNESEC."
+      },
+      {
+        "nombre": "Fundación Eslabón (Spain)",
+        "texto": "This is a Spanish organisation dedicated to employment and job placement. It has no connection with Fundación Eslabón Social Ecuador."
+      }
+    ]
+  },
+  "preguntas": [
+    {
+      "pregunta": "Is this the foundation's official website?",
+      "respuesta": "Not yet. It is a preliminary version, prepared from public sources for Eslabón Social to review. Once the foundation approves the content and confirms the pending details, it will be published as its official site. In the meantime, the official website of the Belgian branch is eslabonsocial.be, in Dutch."
+    },
+    {
+      "pregunta": "What does the acronym FUNESEC stand for?",
+      "respuesta": "It stands for Fundación Eslabón Social Ecuador. It appears this way, for example, in a business directory that lists it as \"Fundacion Eslabon Social Ecuador - Funesec\"."
+    },
+    {
+      "pregunta": "Why is it called \"Eslabón\"?",
+      "respuesta": "\"Eslabón\" means \"link\" in Spanish: the foundation aims to be the link between its members in Belgium, \"the North\", and its Ecuadorian friends, \"the South\"."
+    },
+    {
+      "pregunta": "What is its connection with Belgium?",
+      "respuesta": "The Belgian association vzw Eslabonsocial België, founded in 2008, raises funds and recruits volunteers. \"vzw\" is the Belgian legal form for a non-profit association. The projects' priorities are set by the foundation in Ecuador."
+    },
+    {
+      "pregunta": "What is the Casita Belga?",
+      "respuesta": "It is a guesthouse in Guayaquil, founded in 2005 by Henry Bolaños and Guy Mennen. Its profits pay for teachers, water, electricity, medication and the pupils' daily meal, and it also provides jobs for local residents."
+    },
+    {
+      "pregunta": "Is the foundation still active?",
+      "respuesta": "This could not be confirmed. Most sources are several years old. To find out, it is advisable to check the MIES register or the RUC at the SRI, or to write to the organisation through its Belgian website."
+    },
+    {
+      "pregunta": "Did the foundation receive a contribution from Grupo Campana?",
+      "respuesta": "Grupo Campana reports a contribution of USD 414,821.88 \"through Fundación Eslabón Social\", with no date or breakdown. It was not possible to confirm whether this refers to FUNESEC or to another Fundación Eslabón created in Guayaquil in 2020."
+    },
+    {
+      "pregunta": "How can I support or collaborate?",
+      "respuesta": "From Belgium, the association accepts donations and organises immersion trips and internships for students. For any form of support, the best approach is to contact the organisation directly through its official website."
+    }
+  ],
+  "fuentes": [
+    {
+      "titulo": "Eslabonsocial, official website of the Belgian branch",
+      "url": "https://www.eslabonsocial.be/",
+      "idioma": "Dutch",
+      "nota": "Main source on the Belgian association, its registered office in Puurs-Sint-Amands and its supporters."
+    },
+    {
+      "titulo": "Eslabonsocial: Wie is wie? (Who's who)",
+      "url": "https://eslabonsocial.com/wie-is-wie-2/",
+      "idioma": "Dutch",
+      "nota": "Introduces the people connected with the organisation."
+    },
+    {
+      "titulo": "Casita Belga: Proyectos (Projects)",
+      "url": "http://casitabelga.be/Proyectos.html",
+      "idioma": "Spanish",
+      "nota": "Names the three founders and describes the project in the neighbourhoods of Guayaquil."
+    },
+    {
+      "titulo": "Casita Belga: Projects",
+      "url": "https://casitabelga.be/Projects.html",
+      "idioma": "English",
+      "nota": "English version of the Casita Belga projects page."
+    },
+    {
+      "titulo": "Casita Belga",
+      "url": "http://casitabelga.be/index_ES.html",
+      "idioma": "Spanish",
+      "nota": "Describes the guesthouse that funds the projects."
+    },
+    {
+      "titulo": "11.be: Eslabonsocial supports young people in the poor neighbourhoods of Ecuador",
+      "url": "https://11.be/en/4th-pillar/stories/eslabonsocial-support-young-people-in-the-slums-of-ecuador",
+      "idioma": "English",
+      "nota": "Feature on the organisation's origins, projects and way of working."
+    },
+    {
+      "titulo": "11.be: Eslabonsocial profile",
+      "url": "https://11.be/4depijler/organisaties/eslabonsocial",
+      "idioma": "Dutch",
+      "nota": "Profile on 4de Pijler, the Flemish platform for citizen-led cooperation initiatives."
+    },
+    {
+      "titulo": "Dun & Bradstreet: Fundacion Eslabon Social Ecuador - Funesec",
+      "url": "https://www.dnb.com/business-directory/company-profiles.fundacion_eslabon_social_ecuador_-_funesec.38833fb8fc135384311c3ba6f4a18b50.html",
+      "idioma": "English",
+      "nota": "Business directory with an incomplete address and a legal representative; it appears to be automatically generated."
+    },
+    {
+      "titulo": "Grupo Campana: Impacto (Impact)",
+      "url": "https://www.campanaorg.ec/impacto/",
+      "idioma": "Spanish",
+      "nota": "Reports the USD 414,821.88 contribution to social works through Fundación Eslabón Social."
+    },
+    {
+      "titulo": "KCH Comunicación: article on Grupo Campana",
+      "url": "https://kchcomunicacion.com/?p=82126",
+      "idioma": "Spanish",
+      "nota": "Reports Pablo Campana's statement about capital from Belgium, the Netherlands and Germany."
+    },
+    {
+      "titulo": "Fundación Eslabón (a different entity)",
+      "url": "https://fundacioneslabon.com/",
+      "idioma": "Spanish",
+      "nota": "Website of the Fundación Eslabón created in Guayaquil in 2020, which is distinct from FUNESEC."
+    },
+    {
+      "titulo": "Instagram @fundacion_eslabon (a different entity)",
+      "url": "https://www.instagram.com/fundacion_eslabon/",
+      "idioma": "Spanish",
+      "nota": "Account of the other Fundación Eslabón, focused on biblical musicals."
+    }
+  ]
+}

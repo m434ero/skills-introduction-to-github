@@ -1,0 +1,404 @@
+{
+  "meta": {
+    "nombre": "Fundación Eslabón Social Ecuador",
+    "sigla": "FUNESEC",
+    "lema": "Een schakel tussen Guayaquil en België voor onderwijs, gezondheid en landbouw",
+    "descripcion": "Onafhankelijke informatie over Fundación Eslabón Social Ecuador (FUNESEC): geschiedenis, projecten in Guayaquil, financiering en wat nog te bevestigen valt.",
+    "aviso": "Voorlopige versie op basis van openbare bronnen, opgesteld ter nalezing door Eslabón Social. Gegevens die als nog te bevestigen zijn aangeduid, worden vóór de officiële publicatie bij de stichting nagevraagd.",
+    "actualizado": "2026-12-15"
+  },
+  "inicio": {
+    "titular": "Fundación Eslabón Social Ecuador: wat ze is en wat we weten",
+    "bajada": "FUNESEC is een organisatie zonder winstoogmerk met als thuisbasis Guayaquil, die werkt rond onderwijs, gezondheid en landbouw. Ze wordt gesteund door een zustervereniging in België. Deze website bundelt wat openbare bronnen vermelden en geeft aan wat nog bevestigd moet worden.",
+    "cifras": [
+      {
+        "valor": "2005",
+        "etiqueta": "Bouw van de Casita Belga, het gastenverblijf dat de projecten financiert",
+        "certeza": "confirmado"
+      },
+      {
+        "valor": "2008",
+        "etiqueta": "In maart wordt de Belgische tak opgericht, vzw Eslabonsocial België",
+        "certeza": "confirmado"
+      },
+      {
+        "valor": "2011",
+        "etiqueta": "Opening van het eerste gezondheidscentrum met gratis medische zorg",
+        "certeza": "confirmado"
+      },
+      {
+        "valor": "2",
+        "etiqueta": "Gezondheidscentra, in stedelijk en landelijk gebied, volgens latere bronnen",
+        "certeza": "confirmado"
+      }
+    ],
+    "resumen": [
+      {
+        "titulo": "Wat het is",
+        "texto": "Fundación Eslabón Social Ecuador (FUNESEC) is een organisatie zonder winstoogmerk met als thuisbasis Guayaquil. Ze werkt in arme wijken van de stad, vooral in Jardín del Salado, en in landelijke gebieden in de buurt.\n\nDe naam vat het idee samen: de stichting wil de schakel (\"eslabón\") zijn tussen haar leden in België, \"het Noorden\", en haar Ecuadoraanse vrienden, \"het Zuiden\"."
+      },
+      {
+        "titulo": "Hoe ze werkt",
+        "texto": "De organisatie heeft twee takken. De Ecuadoraanse stichting voert de projecten in Guayaquil uit en bepaalt de prioriteiten, terwijl de Belgische vereniging vzw Eslabonsocial België fondsen en vrijwilligers verzamelt.\n\nOm niet altijd afhankelijk te zijn van steun uit België, zette de stichting eigen inkomstenprojecten op. Het belangrijkste daarvan is de Casita Belga, een gastenverblijf in Guayaquil."
+      },
+      {
+        "titulo": "Waarom controle belangrijk is",
+        "texto": "De meeste beschikbare bronnen zijn enkele jaren oud, en het kon niet bevestigd worden of de stichting vandaag nog actief is, noch wie in haar huidige raad van bestuur zetelt. Bovendien bestaan er andere organisaties met gelijkaardige namen.\n\nDaarom vermeldt elk gegeven op deze website hoe zeker het is. Voor u doneert, meewerkt of deze informatie citeert, raadpleegt u best de officiële registers en neemt u rechtstreeks contact op met de organisatie."
+      }
+    ]
+  },
+  "historia": {
+    "intro": "De geschiedenis van de stichting begint met een reis en met een vraag aan de gemeenschap over wat ze het meest nodig had. Wat volgt, steunt vooral op bronnen van de organisatie zelf in België en op de pagina's van de Casita Belga.",
+    "hitos": [
+      {
+        "fecha": "Het begin",
+        "titulo": "Een reis naar een wijk in Guayaquil",
+        "texto": "Guy Mennen reisde naar Guayaquil met Latijns-Amerikaanse, vooral Ecuadoraanse jongeren en kwam terecht in een arme wijk van de stad. De Belgische bron schrijft de naam van die wijk als \"Christelconsuelo\", een twijfelachtige spelling die waarschijnlijk een transcriptie is; de plaatselijke naam kon niet worden achterhaald.",
+        "certeza": "fuente-unica"
+      },
+      {
+        "fecha": "De eerste jaren",
+        "titulo": "Van één klaslokaal naar een school",
+        "texto": "De nood die de gemeenschap het vaakst noemde, was onderwijs. Er werd een stuk grond gekocht en men begon met één klaslokaal, dat uitgroeide tot een kleuterschool en lagere school. Later begon de bouw van een echt schoolgebouw.",
+        "certeza": "confirmado"
+      },
+      {
+        "fecha": "2005",
+        "titulo": "De Casita Belga ontstaat",
+        "texto": "Henry Bolaños en Guy Mennen richtten de Casita Belga op, een gastenverblijf in Guayaquil. De winst ervan gaat naar de werking van de projecten van de stichting.",
+        "certeza": "confirmado"
+      },
+      {
+        "fecha": "Maart 2008",
+        "titulo": "Oprichting van de Belgische tak",
+        "texto": "Mensen die de projecten in Ecuador hadden bezocht, richtten in België de vereniging vzw Eslabonsocial België op. Sindsdien verzamelt ze fondsen en vrijwilligers voor de stichting in Guayaquil.",
+        "certeza": "confirmado"
+      },
+      {
+        "fecha": "2011",
+        "titulo": "Eerste gezondheidscentrum",
+        "texto": "Het eerste gezondheidscentrum van de stichting ging open, met gratis medische zorg. Zo kwam er naast onderwijs aandacht voor nog een basisbehoefte van de wijken.",
+        "certeza": "confirmado"
+      },
+      {
+        "fecha": "De jaren daarna",
+        "titulo": "Twee gezondheidscentra",
+        "texto": "Latere bronnen spreken van twee gezondheidscentra, een in stedelijk en een in landelijk gebied. De precieze datum waarop het tweede centrum openging, werd niet gevonden.",
+        "certeza": "confirmado"
+      },
+      {
+        "fecha": "November 2026",
+        "titulo": "Huidige situatie niet bevestigd",
+        "texto": "De meeste openbare bronnen zijn enkele jaren oud. Het kon niet bevestigd worden of de stichting vandaag nog actief is, wie in haar raad van bestuur zetelt en wat haar precieze adres is.",
+        "certeza": "por-confirmar"
+      }
+    ]
+  },
+  "personas": {
+    "intro": "Een Spaanstalige pagina van de Casita Belga noemt drie mensen als oprichters van \"un proyecto al desarrollo en los barrios más pobres de Guayaquil\" (een ontwikkelingsproject in de armste wijken van Guayaquil). Over hun huidige rol is weinig openbare informatie.",
+    "fundadores": [
+      {
+        "nombre": "Guy Mennen",
+        "rol": "Medeoprichter en voorzitter van de Belgische vereniging",
+        "texto": "Hij is priester van het bisdom Antwerpen en voorzitter van de Belgische vereniging vzw Eslabonsocial België. Samen met Henry Bolaños richtte hij de Casita Belga op. Een bedrijvengids vermeldt hem als hoofdcontactpersoon en wettelijk vertegenwoordiger van de stichting.",
+        "certeza": "confirmado"
+      },
+      {
+        "nombre": "Henry Bolaños Rentería",
+        "rol": "Medeoprichter",
+        "texto": "Hij behoort tot de oprichters van het project in Guayaquil. Met Guy Mennen richtte hij in 2005 de Casita Belga op, het gastenverblijf dat de projecten mee financiert.",
+        "certeza": "confirmado"
+      },
+      {
+        "nombre": "Lutgart Lambert",
+        "rol": "Medeoprichtster",
+        "texto": "De Spaanstalige pagina van de Casita Belga noemt haar als medeoprichtster. Haar huidige rol in de organisatie blijkt niet uit de geraadpleegde bronnen.",
+        "certeza": "fuente-unica"
+      }
+    ],
+    "gobernanza": {
+      "titulo": "Wie beslist",
+      "texto": "Volgens de bronnen van de organisatie worden de beslissingen over de projecten in Ecuador genomen. De raad van bestuur van de Ecuadoraanse stichting bestaat grotendeels uit Ecuadoranen, en België levert steun en fondsen.",
+      "puntos": [
+        "De raad van bestuur van de Ecuadoraanse stichting bestaat grotendeels uit Ecuadoranen; de voorzitter en de financieel verantwoordelijke zijn Ecuadoraans.",
+        "De stichting in Guayaquil bepaalt de prioriteiten van de projecten.",
+        "De Belgische vereniging levert steun, fondsen en vrijwilligers.",
+        "De namen van de huidige bestuursleden werden niet gevonden."
+      ]
+    }
+  },
+  "proyectos": {
+    "intro": "De stichting werkt in Ecuador op drie domeinen: onderwijs, gezondheid en landbouw. Vanuit België worden daarnaast reizen en stages georganiseerd om de projecten van dichtbij te leren kennen.",
+    "areas": [
+      {
+        "id": "educacion",
+        "titulo": "Onderwijs",
+        "resumen": "Onderwijs is sinds het begin de kern van de werking van de stichting.",
+        "texto": "Alles begon met één klaslokaal, omdat de gemeenschap onderwijs als haar grootste nood aanwees. Vandaag beschrijven de bronnen een kleuterschool en een lagere school, met een oudergroep die meewerkt.\n\nDe stichting biedt ook technische en beroepsopleidingen aan voor jongeren uit de wijken, waar de jeugdwerkloosheid hoog is. De leerlingen krijgen elke dag een maaltijd.",
+        "puntos": [
+          "Kleuterschool en lagere school, met een oudergroep.",
+          "Technische en beroepsopleidingen voor jongeren uit de wijken.",
+          "Een dagelijkse maaltijd voor de leerlingen."
+        ],
+        "certeza": "confirmado"
+      },
+      {
+        "id": "salud",
+        "titulo": "Gezondheid",
+        "resumen": "De stichting biedt gratis medische zorg en gezondheidsvoorlichting aan.",
+        "texto": "Het eerste gezondheidscentrum ging in 2011 open met gratis medische zorg. Latere bronnen vermelden twee centra, een in stedelijk en een in landelijk gebied.\n\nNaast de consultaties geeft de stichting, eveneens gratis, gezondheidsvoorlichting over onderwerpen zoals diarree en anticonceptie.",
+        "puntos": [
+          "Gratis medische zorg.",
+          "Twee gezondheidscentra, in stedelijk en landelijk gebied.",
+          "Gratis gezondheidsvoorlichting, bijvoorbeeld over diarree en anticonceptie."
+        ],
+        "certeza": "confirmado"
+      },
+      {
+        "id": "agricultura",
+        "titulo": "Landbouw",
+        "resumen": "De stichting ondersteunt boerengezinnen in landelijke gebieden bij Guayaquil met irrigatiewater.",
+        "texto": "In de landelijke gebieden in de buurt van Guayaquil werkt de stichting aan de aanvoer van irrigatiewater. Volgens de bronnen ondersteunt ze een twintigtal boerengezinnen.",
+        "puntos": [
+          "Aanvoer van irrigatiewater.",
+          "Steun aan een twintigtal boerengezinnen."
+        ],
+        "certeza": "confirmado"
+      },
+      {
+        "id": "intercambio",
+        "titulo": "Uitwisseling met België",
+        "resumen": "Vanuit België worden reizen en stages georganiseerd om de projecten in Ecuador te leren kennen.",
+        "texto": "De Belgische tak organiseert inleefreizen naar Ecuador en biedt stages aan voor studenten. De Belgische vereniging zelf werd opgericht door mensen die de projecten hadden bezocht.\n\nEén bron vermeldt ook een vrijwilligershuis dat met de organisatie verbonden is, zonder verdere details.",
+        "puntos": [
+          "Inleefreizen naar Ecuador.",
+          "Stages voor studenten.",
+          "Een vrijwilligershuis, volgens één bron."
+        ],
+        "certeza": "confirmado"
+      }
+    ]
+  },
+  "financiamiento": {
+    "intro": "De stichting beseft dat de Belgische steun niet eeuwig zal duren. Daarom combineert ze giften uit België met eigen projecten die inkomsten opleveren in Guayaquil.",
+    "fuentes": [
+      {
+        "titulo": "Casita Belga",
+        "texto": "Het gastenverblijf in Guayaquil, geopend in 2005, is het belangrijkste inkomstenproject. De winst ervan dekt basiskosten van de projecten.",
+        "certeza": "confirmado"
+      },
+      {
+        "titulo": "Giften uit België",
+        "texto": "De Belgische vereniging zamelt giften in, die in België fiscaal aftrekbaar zijn. Ze krijgt ook steun van de provincie Antwerpen en van de gemeenten Puurs-Sint-Amands, Wommelgem en Borsbeek.",
+        "certeza": "confirmado"
+      },
+      {
+        "titulo": "Belgische bedrijven",
+        "texto": "Het Belgische bedrijf Buysse & Partners vermeldt de organisatie in zijn rubriek over maatschappelijk verantwoord ondernemen. Er zijn geen details beschikbaar over de aard of de omvang van de steun.",
+        "certeza": "fuente-unica"
+      }
+    ],
+    "casitaBelga": {
+      "titulo": "De Casita Belga",
+      "texto": "De Casita Belga is een gastenverblijf in Guayaquil, in 2005 opgericht door Henry Bolaños en Guy Mennen. Het werd opgezet zodat de projecten een eigen inkomen zouden hebben en niet alleen afhankelijk zouden zijn van steun uit België.\n\nNaast de financiering is het ook een tewerkstellingsproject voor buurtbewoners.",
+      "puntos": [
+        "De winst betaalt de leerkrachten.",
+        "Ze dekt het water en de elektriciteit van de projecten.",
+        "Ze financiert medicatie.",
+        "Ze zorgt voor een degelijke dagelijkse maaltijd voor de leerlingen.",
+        "Het gastenverblijf biedt werk aan buurtbewoners."
+      ]
+    },
+    "asuntoAbierto": {
+      "titulo": "Een bijdrage die opheldering vraagt: Grupo Campana",
+      "texto": "De impactpagina van Grupo Campana, een vastgoedgroep uit Guayaquil onder voorzitterschap van Pablo Campana, voormalig minister van Productie en Buitenlandse Handel, vermeldt een bijdrage van USD 414.821,88. Volgens die pagina komt het geld uit winsten van vastgoedprojecten en was het bestemd \"para desarrollo de obras sociales a través de Fundación Eslabón Social\" (voor de ontwikkeling van sociale werken via Fundación Eslabón Social). Er staat geen datum of uitsplitsing bij.\n\nHet kon niet bevestigd worden of die bijdrage betrekking heeft op Fundación Eslabón Social Ecuador (FUNESEC) of op een andere organisatie in Guayaquil met de naam Fundación Eslabón, opgericht in 2020. Zolang er geen bijkomende informatie is, schrijft deze website de bijdrage aan geen van beide toe.",
+      "puntos": [
+        "Het vermelde bedrag is USD 414.821,88, zonder datum of uitsplitsing.",
+        "Er bestaat een andere organisatie in Guayaquil, Fundación Eslabón, opgericht in 2020; het is niet bekend of beide met elkaar verbonden zijn.",
+        "Pablo Campana heeft verklaard dat zijn groep steunt op kapitaal uit België, Nederland en Duitsland. Dat is een toeval dat best nagetrokken wordt, geen bewijs van een band.",
+        "De meest directe manier om dit op te helderen, is het na te vragen bij Grupo Campana en bij beide stichtingen."
+      ]
+    }
+  },
+  "lugares": [
+    {
+      "pais": "Ecuador",
+      "lugar": "Guayaquil, Jardín del Salado",
+      "texto": "Guayaquil is de thuisbasis van de stichting. De belangrijkste wijk waar ze werkt, is Jardín del Salado, met een hoge werkloosheid, vooral bij jongeren. Een bedrijvengids geeft het adres \"Solar 13, Guayaquil\", dat onvolledig is.",
+      "certeza": "confirmado"
+    },
+    {
+      "pais": "Ecuador",
+      "lugar": "Landelijke gebieden bij Guayaquil",
+      "texto": "Daar bevinden zich het irrigatiewaterproject, dat een twintigtal boerengezinnen ondersteunt, en een van de gezondheidscentra.",
+      "certeza": "confirmado"
+    },
+    {
+      "pais": "België",
+      "lugar": "Wommelgem, provincie Antwerpen",
+      "texto": "Verschillende bronnen verbinden de Belgische vereniging met Wommelgem, waar een adres in de Torenstraat vermeld staat. De gemeente behoort tot de steunverleners van de organisatie.",
+      "certeza": "fuente-unica"
+    },
+    {
+      "pais": "België",
+      "lugar": "Puurs-Sint-Amands, provincie Antwerpen",
+      "texto": "De meest recente officiële website van de Belgische tak vermeldt Puurs-Sint-Amands als maatschappelijke zetel. Ook deze gemeente steunt de organisatie, net als Borsbeek en de provincie Antwerpen.",
+      "certeza": "confirmado"
+    }
+  ],
+  "verificacion": {
+    "intro": "Deze website maakt een onderscheid tussen wat goed onderbouwd is en wat nog open blijft. Het onderzoek werd in november 2026 afgesloten en er werden geen foto's van de projecten verkregen.",
+    "confirmado": [
+      "Fundación Eslabón Social Ecuador (FUNESEC) is een organisatie zonder winstoogmerk met als thuisbasis Guayaquil.",
+      "Ze werkt rond onderwijs, gezondheid en landbouw, vooral in Jardín del Salado en in landelijke gebieden in de buurt.",
+      "Ze heeft een zustervereniging in België, vzw Eslabonsocial België, opgericht in maart 2008.",
+      "Guy Mennen, priester van het bisdom Antwerpen, is medeoprichter en voorzitter van de Belgische vereniging.",
+      "De Casita Belga, geopend in 2005, financiert met haar winst een deel van de projecten.",
+      "Het eerste gezondheidscentrum ging in 2011 open, met gratis medische zorg."
+    ],
+    "porConfirmar": [
+      "Of de stichting vandaag nog actief is: de meeste bronnen zijn enkele jaren oud.",
+      "Wie in de huidige raad van bestuur van de Ecuadoraanse stichting zetelt.",
+      "Het precieze adres in Guayaquil; het adres in een bedrijvengids is onvolledig.",
+      "De werkelijke naam van de eerste wijk, die de Belgische bron als \"Christelconsuelo\" schrijft.",
+      "Op welke organisatie de bijdrage van USD 414.821,88 slaat die Grupo Campana vermeldt.",
+      "De huidige rol van medeoprichtster Lutgart Lambert."
+    ],
+    "comoVerificar": [
+      {
+        "titulo": "Register van het MIES",
+        "texto": "Het MIES (het Ecuadoraanse ministerie van Economische en Sociale Inclusie) houdt het register van sociale organisaties bij. Daar kunt u nagaan of de stichting geregistreerd is en of die registratie nog geldig is."
+      },
+      {
+        "titulo": "RUC opzoeken bij de SRI",
+        "texto": "Via de RUC-opzoeking (het Ecuadoraanse belastingnummer) van de SRI (de Ecuadoraanse belastingdienst) kunt u zien of de organisatie een actieve fiscale registratie heeft en welk adres ze heeft opgegeven."
+      },
+      {
+        "titulo": "Rechtstreeks contact",
+        "texto": "De officiële website van de Belgische tak, eslabonsocial.be, is de duidelijkste contactweg. Daar kunt u navragen hoe het nu staat met de werking en de raad van bestuur in Ecuador."
+      },
+      {
+        "titulo": "Namen en documenten vergelijken",
+        "texto": "Voor u doneert of een gegeven citeert, controleert u best de volledige naam en de afkorting FUNESEC. Zo vermijdt u verwarring met andere stichtingen met een gelijkaardige naam."
+      }
+    ],
+    "noConfundir": [
+      {
+        "nombre": "Fundación Eslabón (Guayaquil, 2020)",
+        "texto": "Dit is een andere organisatie, opgericht op 2 maart 2020 bij besluit MIES-CZ-8-DDG2-2020-0031-R en gevestigd in Guayaquil. Ze vermeldt sociale, educatieve, communicatie-, gezondheids- en bouwprogramma's, en haar zichtbare activiteit bestaat uit bijbelse musicals zoals El abrazo del Padre (2018) en De Rey a Rey (2024). Ze gebruikt de website fundacioneslabon.com en het Instagramaccount @fundacion_eslabon; het kon niet bevestigd worden of ze een band heeft met FUNESEC."
+      },
+      {
+        "nombre": "Fundación Eslabón (Spanje)",
+        "texto": "Dit is een Spaanse organisatie die zich bezighoudt met werk en arbeidsinschakeling. Ze heeft geen band met Fundación Eslabón Social Ecuador."
+      }
+    ]
+  },
+  "preguntas": [
+    {
+      "pregunta": "Is dit de officiële website van de stichting?",
+      "respuesta": "Nog niet. Dit is een voorlopige versie, opgesteld op basis van openbare bronnen, die Eslabón Social nog nakijkt. Zodra de stichting de inhoud goedkeurt en de openstaande gegevens bevestigt, wordt ze gepubliceerd als haar officiële website. Intussen is de officiële website van de Belgische tak eslabonsocial.be, in het Nederlands."
+    },
+    {
+      "pregunta": "Waar staat de afkorting FUNESEC voor?",
+      "respuesta": "Het is de afkorting van Fundación Eslabón Social Ecuador. Zo staat ze bijvoorbeeld in een bedrijvengids die de stichting vermeldt als \"Fundacion Eslabon Social Ecuador - Funesec\"."
+    },
+    {
+      "pregunta": "Waarom heet ze \"Eslabón\"?",
+      "respuesta": "\"Eslabón\" betekent schakel: de stichting wil de verbinding zijn tussen haar leden in België, \"het Noorden\", en haar Ecuadoraanse vrienden, \"het Zuiden\"."
+    },
+    {
+      "pregunta": "Wat is de band met België?",
+      "respuesta": "De Belgische vereniging vzw Eslabonsocial België, opgericht in 2008, verzamelt fondsen en vrijwilligers. \"vzw\" is de Belgische rechtsvorm voor een vereniging zonder winstoogmerk. De prioriteiten van de projecten worden bepaald door de stichting in Ecuador."
+    },
+    {
+      "pregunta": "Wat is de Casita Belga?",
+      "respuesta": "Het is een gastenverblijf in Guayaquil, in 2005 opgericht door Henry Bolaños en Guy Mennen. De winst ervan betaalt leerkrachten, water, elektriciteit, medicatie en de dagelijkse maaltijd van de leerlingen, en het biedt bovendien werk aan buurtbewoners."
+    },
+    {
+      "pregunta": "Is de stichting nog actief?",
+      "respuesta": "Dat kon niet bevestigd worden. De meeste bronnen zijn enkele jaren oud. Om het na te gaan, raadpleegt u best het register van het MIES of het RUC bij de SRI, of schrijft u de organisatie aan via haar Belgische website."
+    },
+    {
+      "pregunta": "Heeft de stichting een bijdrage van Grupo Campana ontvangen?",
+      "respuesta": "Grupo Campana vermeldt een bijdrage van USD 414.821,88 \"a través de Fundación Eslabón Social\" (via Fundación Eslabón Social), zonder datum of uitsplitsing. Het kon niet bevestigd worden of het om FUNESEC gaat of om een andere Fundación Eslabón, in 2020 opgericht in Guayaquil."
+    },
+    {
+      "pregunta": "Hoe kunt u steunen of meewerken?",
+      "respuesta": "Vanuit België ontvangt de vereniging giften en organiseert ze inleefreizen en stages voor studenten. Voor elke vorm van steun neemt u best rechtstreeks contact op met de organisatie via haar officiële website."
+    }
+  ],
+  "fuentes": [
+    {
+      "titulo": "Eslabonsocial, officiële website van de Belgische tak",
+      "url": "https://www.eslabonsocial.be/",
+      "idioma": "Nederlands",
+      "nota": "Belangrijkste bron over de Belgische vereniging, haar maatschappelijke zetel in Puurs-Sint-Amands en haar steunverleners."
+    },
+    {
+      "titulo": "Eslabonsocial: Wie is wie?",
+      "url": "https://eslabonsocial.com/wie-is-wie-2/",
+      "idioma": "Nederlands",
+      "nota": "Stelt de mensen voor die bij de organisatie betrokken zijn."
+    },
+    {
+      "titulo": "Casita Belga: Proyectos",
+      "url": "http://casitabelga.be/Proyectos.html",
+      "idioma": "Spaans",
+      "nota": "Noemt de drie oprichters en beschrijft het project in de wijken van Guayaquil."
+    },
+    {
+      "titulo": "Casita Belga: Projects",
+      "url": "https://casitabelga.be/Projects.html",
+      "idioma": "Engels",
+      "nota": "Engelstalige versie van de projectenpagina van de Casita Belga."
+    },
+    {
+      "titulo": "Casita Belga",
+      "url": "http://casitabelga.be/index_ES.html",
+      "idioma": "Spaans",
+      "nota": "Beschrijft het gastenverblijf dat de projecten financiert."
+    },
+    {
+      "titulo": "11.be: Eslabonsocial steunt jongeren in de sloppenwijken van Ecuador",
+      "url": "https://11.be/en/4th-pillar/stories/eslabonsocial-support-young-people-in-the-slums-of-ecuador",
+      "idioma": "Engels",
+      "nota": "Reportage over het ontstaan, de projecten en de werkwijze van de organisatie."
+    },
+    {
+      "titulo": "11.be: profiel van Eslabonsocial",
+      "url": "https://11.be/4depijler/organisaties/eslabonsocial",
+      "idioma": "Nederlands",
+      "nota": "Profiel op 4de Pijler, het Vlaamse platform voor burgerinitiatieven rond ontwikkelingssamenwerking."
+    },
+    {
+      "titulo": "Dun & Bradstreet: Fundacion Eslabon Social Ecuador - Funesec",
+      "url": "https://www.dnb.com/business-directory/company-profiles.fundacion_eslabon_social_ecuador_-_funesec.38833fb8fc135384311c3ba6f4a18b50.html",
+      "idioma": "Engels",
+      "nota": "Bedrijvengids met een onvolledig adres en een wettelijk vertegenwoordiger; lijkt automatisch gegenereerd."
+    },
+    {
+      "titulo": "Grupo Campana: Impacto",
+      "url": "https://www.campanaorg.ec/impacto/",
+      "idioma": "Spaans",
+      "nota": "Vermeldt de bijdrage van USD 414.821,88 aan sociale werken via Fundación Eslabón Social."
+    },
+    {
+      "titulo": "KCH Comunicación: bericht over Grupo Campana",
+      "url": "https://kchcomunicacion.com/?p=82126",
+      "idioma": "Spaans",
+      "nota": "Geeft de verklaring van Pablo Campana weer over kapitaal uit België, Nederland en Duitsland."
+    },
+    {
+      "titulo": "Fundación Eslabón (andere organisatie)",
+      "url": "https://fundacioneslabon.com/",
+      "idioma": "Spaans",
+      "nota": "Website van de Fundación Eslabón die in 2020 in Guayaquil werd opgericht, los van FUNESEC."
+    },
+    {
+      "titulo": "Instagram @fundacion_eslabon (andere organisatie)",
+      "url": "https://www.instagram.com/fundacion_eslabon/",
+      "idioma": "Spaans",
+      "nota": "Account van de andere Fundación Eslabón, gericht op bijbelse musicals."
+    }
+  ]
+}
