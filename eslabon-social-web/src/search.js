@@ -13,7 +13,7 @@ function normalize(text) {
 }
 
 /** Índice de un idioma: los textos, los nombres de sección y las direcciones salen de ese idioma. */
-function buildIndex(c, lang = 'es', videos = []) {
+function buildIndex(c, lang = 'es', videos = [], fotos = []) {
   const t = locale(lang);
   const url = (key, hash) => pathFor(lang, key, hash);
   const docs = [];
@@ -37,6 +37,7 @@ function buildIndex(c, lang = 'es', videos = []) {
   c.verificacion.comoVerificar.forEach((v) => add('verificacion', 'como-verificar', v.titulo, v.texto));
   c.verificacion.noConfundir.forEach((n) => add('verificacion', 'no-confundir', n.nombre, n.texto));
   videos.forEach((v) => add('videos', `video-${v.id}`, v.titulo[lang], v.descripcion[lang]));
+  fotos.forEach((f) => add('galeria', `foto-${f.id}`, f.pie[lang], f.alt[lang], t.galeria.areas[f.area]));
   c.preguntas.forEach((p) => add('preguntas', '', p.pregunta, p.respuesta));
   c.fuentes.forEach((f) => add('fuentes', '', f.titulo, f.nota));
   return docs;

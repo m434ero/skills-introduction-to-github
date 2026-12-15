@@ -16,6 +16,7 @@ const SLUGS = {
   presencia: { es: 'presencia', en: 'locations', nl: 'locaties' },
   verificacion: { es: 'verificacion', en: 'verification', nl: 'verificatie' },
   videos: { es: 'videos', en: 'videos', nl: 'videos' },
+  galeria: { es: 'galeria', en: 'gallery', nl: 'fotogalerij' },
   preguntas: { es: 'preguntas', en: 'faq', nl: 'vragen' },
   fuentes: { es: 'fuentes', en: 'sources', nl: 'bronnen' },
   contacto: { es: 'contacto', en: 'contact', nl: 'contact' },

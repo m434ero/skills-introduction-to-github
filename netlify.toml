@@ -17,6 +17,8 @@
   to = "/.netlify/functions/server"
   status = 200
 
+# Estas cabeceras valen para los archivos de public/, que Netlify sirve directamente.
+# Las de las páginas (CSP incluida) las pone la aplicación (src/app.js).
 [[headers]]
   for = "/*"
   [headers.values]
@@ -24,3 +26,33 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Cross-Origin-Resource-Policy = "same-origin"
+    Permissions-Policy = "accelerometer=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=()"
+
+# Hojas de estilo, guiones, imágenes y videos: las páginas los piden siempre con ?v=<resumen del
+# contenido> (src/assets.js), así que cada cambio estrena dirección y pueden guardarse un año.
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+    Cache-Control = "public, max-age=3600"

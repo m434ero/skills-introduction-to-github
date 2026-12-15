@@ -76,7 +76,7 @@ function deny(res, next) {
 // Formato v2: una sola categoría opcional, el contenido multimedia externo (YouTube, Vimeo).
 // Las cookies con el formato anterior (v1) se ignoran y se vuelve a preguntar.
 function readConsent(req) {
-  const m = /^v2:m([01])$/.exec(req.cookies[NAMES.consent] || '');
+  const m = /^v2:m([01])$/.exec((req.cookies || {})[NAMES.consent] || '');
   return m ? { multimedia: m[1] === '1' } : null;
 }
 
@@ -92,7 +92,7 @@ const THEME_CHOICES = ['sistema', ...THEMES];
 const LANGS = ['es', 'en', 'nl'];
 
 function readTheme(req) {
-  const t = req.cookies[NAMES.theme];
+  const t = (req.cookies || {})[NAMES.theme];
   return THEMES.includes(t) ? t : null;
 }
 
@@ -103,7 +103,7 @@ function writeTheme(res, theme) {
 }
 
 function readLang(req) {
-  const l = req.cookies[NAMES.lang];
+  const l = (req.cookies || {})[NAMES.lang];
   return LANGS.includes(l) ? l : null;
 }
 
@@ -114,7 +114,8 @@ function writeLang(res, lang) {
 /** Solo acepta rutas internas para redirigir; evita redirecciones abiertas. */
 function safeReturnPath(value) {
   if (typeof value !== 'string' || value.length > 200) return '/';
-  return /^\/(?![/\\])[\w\-./?=&%#]*$/.test(value) ? value : '/';
+  // «+» y «*» aparecen en las búsquedas enviadas por formulario (los espacios viajan como «+»).
+  return /^\/(?![/\\])[\w\-./?=&%#+*]*$/.test(value) ? value : '/';
 }
 
 module.exports = {

@@ -4,11 +4,12 @@ const { html, raw, paragraphs } = require('./html');
 const { TIPOS } = require('./store');
 const i18n = require('./i18n');
 const videoCatalog = require('./videos');
-const pkg = require('../package.json');
+const gallery = require('./galeria');
+const { asset } = require('./assets');
 
 const { LANGS, OG_LOCALE, fmt } = i18n;
 
-const NAV = ['historia', 'personas', 'proyectos', 'financiamiento', 'presencia', 'verificacion', 'videos'];
+const NAV = ['historia', 'personas', 'proyectos', 'financiamiento', 'presencia', 'verificacion', 'videos', 'galeria'];
 const FOOT = ['preguntas', 'fuentes', 'contacto', 'buscar', 'cookies', 'privacidad'];
 const THEMES = ['sistema', 'claro', 'oscuro'];
 
@@ -28,6 +29,9 @@ const ICONS = {
   calendario: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
   audio: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.500 8.500a5 5 0 0 1 0 7"/></svg>',
   camara: '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="13" height="12" rx="2"/><path d="M15.500 10.500l6-3.500v10l-6-3.500z"/></svg>',
+  cerrar: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  anterior: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  siguiente: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   play: '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg>',
 };
 const icon = (name) => raw(ICONS[name] || '');
@@ -129,12 +133,14 @@ function themeControl(ctx) {
 
 /* ---------- Plantilla base ---------- */
 
-function layout(ctx, { title, description, body, noindex }) {
+/** Bloque de datos estructurados. No es un guion ejecutable: la política de contenido no lo afecta. */
+const jsonLd = (data) => raw(`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`);
+
+function layout(ctx, { title, description, body, noindex, structured }) {
   const { meta } = ctx.content;
   const { t, lang } = ctx;
   const fullTitle = title ? `${title} · ${meta.nombre}` : `${meta.nombre} (${meta.sigla}) · ${t.comun.sufijoTitulo}`;
   const desc = description || meta.descripcion;
-  const v = pkg.version;
   const themeAttr = ctx.theme ? raw(` data-theme="${ctx.theme}"`) : '';
   const revision = ctx.siteMode !== 'publico';
   const abs = (l) => ctx.siteUrl + i18n.pathFor(l, ctx.pageKey);
@@ -163,11 +169,17 @@ ${LANGS.map((l) => html`<link rel="alternate" hreflang="${l}" href="${abs(l)}">\
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
 ${LANGS.filter((l) => l !== lang).map((l) => html`<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">\n`)}<meta property="og:title" content="${fullTitle}">
 <meta property="og:description" content="${desc}">
-<meta property="og:image" content="${ctx.siteUrl}/img/compartir.png">
-<link rel="icon" href="/img/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/img/favicon.png">
-<link rel="stylesheet" href="/css/styles.css?v=${v}">
-<script src="/js/app.js?v=${v}" defer></script>
+<meta property="og:image" content="${ctx.siteUrl}${asset(`/img/compartir-${lang}.png`)}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${meta.nombre} (${meta.sigla}) · ${t.comun.sufijoTitulo}">
+<link rel="icon" href="${asset('/img/favicon.png')}" type="image/png">
+<link rel="apple-touch-icon" href="${asset('/img/icono-192.png')}">
+<link rel="manifest" href="${asset('/manifest.webmanifest')}">
+<link rel="stylesheet" href="${asset('/css/styles.css')}">
+<script src="${asset('/js/app.js')}" defer></script>
+${structured ? jsonLd(structured) : ''}
 </head>
 <body data-multimedia="${ctx.consent && ctx.consent.multimedia ? 'si' : 'no'}">
 <a class="saltar" href="#contenido">${t.comun.saltar}</a>
@@ -182,9 +194,10 @@ ${LANGS.filter((l) => l !== lang).map((l) => html`<meta property="og:locale:alte
     </div>
   </div>
   <div class="contenedor encabezado__fila">
-    <a class="logo" href="${ctx.url('inicio')}" aria-label="${fmt(t.comun.logoInicio, { nombre: meta.nombre })}">
-      <img class="logo__marca" src="/img/logo-112.png" width="59" height="56" alt="">
-      <span class="logo__texto"><strong>Eslabón Social</strong><span>Ecuador · ${meta.sigla}</span></span>
+    <a class="logo" href="${ctx.url('inicio')}">
+      <img class="logo__marca" src="${asset('/img/logo-112.png')}" width="59" height="56" alt="">
+      <span class="logo__texto"><strong>Eslabón Social</strong> <span>Ecuador · ${meta.sigla}</span></span>
+      <span class="oculto">, ${t.nav.inicio}</span>
     </a>
     <div class="encabezado__acciones">
       <a class="buscar-enlace" href="${ctx.url('buscar')}" aria-label="${t.comun.buscarSitio}"${ctx.pageKey === 'buscar' ? raw(' aria-current="page"') : ''}>${icon('buscar')}<span class="buscar-enlace__texto" aria-hidden="true">${t.comun.buscar}</span></a>
@@ -238,10 +251,10 @@ function videoFrame(ctx, v) {
   if (!ext) {
     const subs = v.subtitulos || {};
     return html`<div class="video__marco">
-      <video controls preload="none" playsinline poster="${v.poster}" aria-label="${fmt(t.tituloMarco, { titulo })}">
-        <source src="${v.archivo}" type="video/mp4">
-        ${LANGS.filter((l) => subs[l]).map((l) => html`<track kind="subtitles" src="${subs[l]}" srclang="${l}" label="${ctx.t.idiomas[l]}"${l === ctx.lang ? raw(' default') : ''}>`)}
-        <p>${t.sinSoporte} <a href="${v.archivo}">${t.descargar}</a></p>
+      <video controls preload="none" playsinline poster="${asset(v.poster)}" aria-label="${fmt(t.tituloMarco, { titulo })}">
+        <source src="${asset(v.archivo)}" type="video/mp4">
+        ${LANGS.filter((l) => subs[l]).map((l) => html`<track kind="subtitles" src="${asset(subs[l])}" srclang="${l}" label="${ctx.t.idiomas[l]}"${l === ctx.lang ? raw(' default') : ''}>`)}
+        <p>${t.sinSoporte} <a href="${asset(v.archivo)}">${t.descargar}</a></p>
       </video>
     </div>`;
   }
@@ -251,7 +264,7 @@ function videoFrame(ctx, v) {
   const p = { proveedor: ext.proveedor };
   return html`<div class="video__marco video__marco--externo" data-video data-marco="${ext.marco}" data-titulo="${fmt(t.tituloMarco, { titulo })}">
       <a class="video__fachada" href="${ext.pagina}" rel="noopener noreferrer" data-reproducir>
-        <img src="${v.poster}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <img src="${asset(v.poster)}" alt="" width="1280" height="720" loading="lazy" decoding="async">
         <span class="video__play" aria-hidden="true">${icon('play')}</span>
         <span class="oculto">${fmt(t.reproducirEn, { titulo, ...p })}</span>
       </a>
@@ -317,6 +330,121 @@ function videos(ctx) {
   return layout(ctx, { title: ctx.t.nav.videos, description: t.descripcion, body });
 }
 
+/* ---------- Galería de fotos ---------- */
+
+/** Lista srcset de una foto en un formato: "/img/galeria/x-480.webp?v=… 480w, /img/galeria/x-960.webp?v=… 960w" */
+const srcset = (f, ext) => f.anchos.map((a) => `${asset(gallery.file(f, a, ext))} ${a}w`).join(', ');
+
+/** Foto adaptable: WebP con JPEG de respaldo, tamaño declarado y carga diferida. */
+function picture(ctx, f, sizes) {
+  return html`<picture>
+        <source type="image/webp" srcset="${srcset(f, 'webp')}" sizes="${sizes}">
+        <img src="${asset(gallery.file(f, f.anchos[0], 'jpg'))}" srcset="${srcset(f, 'jpg')}" sizes="${sizes}" width="${f.ancho}" height="${f.alto}" alt="${f.alt[ctx.lang]}" loading="lazy" decoding="async">
+      </picture>`;
+}
+
+const GRID_SIZES = '(min-width: 60em) 23rem, (min-width: 40em) 46vw, 92vw';
+
+function photoCard(ctx, f, hidden) {
+  const t = ctx.t.galeria;
+  const related = gallery.page(f);
+  // Sin JavaScript, el enlace abre la foto grande. Con JavaScript, la muestra en el visor.
+  return html`<li class="foto" id="foto-${f.id}" data-area="${f.area}"${hidden ? raw(' hidden') : ''}>
+    <figure>
+      <a class="foto__enlace" href="${asset(gallery.full(f))}" data-ampliar data-webp="${srcset(f, 'webp')}" data-jpg="${srcset(f, 'jpg')}" data-ancho="${f.ancho}" data-alto="${f.alto}">
+        ${picture(ctx, f, GRID_SIZES)}
+        <span class="oculto">${t.ampliar}</span>
+      </a>
+      <figcaption>
+        <p class="foto__pie">${f.pie[ctx.lang]}</p>
+        <p class="foto__credito"><span data-credito>${f.credito} · <a href="${f.fuente}" rel="noopener noreferrer external">${t.origen}</a></span>${f.permiso === 'pendiente' ? html` · <span class="foto__permiso">${t.permisoPendiente}</span>` : ''}</p>
+        <p class="foto__area"><span class="etiqueta">${t.areas[f.area]}</span>${related ? html` <a href="${ctx.url(related.clave, related.ancla)}">${t.masArea}</a>` : ''}</p>
+      </figcaption>
+    </figure>
+  </li>`;
+}
+
+/** Visor de fotos: un <dialog> vacío que el JavaScript rellena. Sin JavaScript nunca se abre. */
+function viewer(ctx) {
+  const t = ctx.t.galeria;
+  return html`<dialog class="visor" id="visor" aria-label="${t.visorTitulo}" data-visor data-posicion="${t.posicion}">
+    <div class="visor__barra">
+      <p class="visor__posicion" data-posicion-texto aria-live="polite"></p>
+      <button class="visor__boton" type="button" data-cerrar>${icon('cerrar')}<span>${t.cerrar}</span></button>
+    </div>
+    <figure class="visor__figura">
+      <div class="visor__imagen" data-imagen></div>
+      <figcaption>
+        <p class="visor__pie" data-pie></p>
+        <p class="visor__credito" data-credito-visor></p>
+      </figcaption>
+    </figure>
+    <div class="visor__nav">
+      <button class="visor__boton" type="button" data-anterior>${icon('anterior')}<span>${t.anterior}</span></button>
+      <button class="visor__boton" type="button" data-siguiente><span>${t.siguiente}</span>${icon('siguiente')}</button>
+    </div>
+  </dialog>`;
+}
+
+const photoCount = (ctx, n) => (n === 1 ? ctx.t.galeria.unaFoto : fmt(ctx.t.galeria.variasFotos, { n }));
+
+function galeria(ctx, { area = null } = {}) {
+  const t = ctx.t.galeria;
+  const list = ctx.fotos;
+  const areas = gallery.areasIn(list);
+  const active = areas.includes(area) ? area : null;
+  const shown = active ? list.filter((f) => f.area === active) : list;
+  const here = ctx.url('galeria');
+  const filter = (id, label, n) => html`<li><a href="${id ? `${here}?area=${id}` : here}" data-filtro="${id}"${id === (active || '') ? raw(' aria-current="true"') : ''}>${label} <span class="filtros__n" aria-hidden="true">${n}</span></a></li>`;
+  const body = html`${pageHead(ctx.t.nav.galeria, t.titulo, t.intro)}
+  <section class="seccion">
+    <div class="contenedor">
+      <aside class="nota galeria__aviso" aria-labelledby="aviso-fotos">
+        <h2 id="aviso-fotos">${t.avisoTitulo}</h2>
+        <p>${t.aviso}</p>
+        <p>${t.avisoMas}</p>
+      </aside>
+      ${list.length ? html`<nav class="filtros" aria-label="${t.filtroTitulo}" data-filtros>
+        <ul>
+          ${filter('', t.todas, list.length)}
+          ${areas.map((a) => filter(a, t.areas[a], list.filter((f) => f.area === a).length))}
+        </ul>
+      </nav>
+      <p class="galeria__cuenta" role="status" data-cuenta data-una="${t.unaFoto}" data-varias="${t.variasFotos}">${photoCount(ctx, shown.length)}</p>
+      <ul class="galeria" data-galeria>
+        ${list.map((f) => photoCard(ctx, f, Boolean(active) && f.area !== active))}
+      </ul>` : html`<p class="entradilla">${t.vacio}</p>`}
+    </div>
+  </section>
+  ${list.length ? viewer(ctx) : ''}`;
+  return layout(ctx, { title: ctx.t.nav.galeria, description: t.descripcion, body });
+}
+
+/** Muestra de la galería en la portada: cada foto lleva a su ficha en la página de la galería. */
+function galleryTeaser(ctx) {
+  const t = ctx.t.inicio;
+  const list = gallery.featured(ctx.fotos);
+  if (!list.length) return '';
+  return html`<section class="seccion seccion--seguida" id="fotos">
+    <div class="contenedor">
+      <div class="muestra__cabeza">
+        <div>
+          <p class="antetitulo">${t.galeriaAntetitulo}</p>
+          <h2>${t.galeriaTitulo}</h2>
+          <p class="entradilla">${t.galeriaTexto}</p>
+        </div>
+        <p><a class="boton boton--secundario" href="${ctx.url('galeria')}">${t.galeriaTodas}</a></p>
+      </div>
+      <ul class="muestra">
+        ${list.map((f) => html`<li><a class="muestra__foto" href="${ctx.url('galeria', `foto-${f.id}`)}">
+          ${picture(ctx, f, '(min-width: 60em) 17rem, (min-width: 40em) 46vw, 92vw')}
+          <span class="muestra__pie">${ctx.t.galeria.areas[f.area]}</span>
+        </a></li>`)}
+      </ul>
+    </div>
+  </section>`;
+}
+
 /* ---------- Páginas ---------- */
 
 function inicio(ctx) {
@@ -336,7 +464,7 @@ function inicio(ctx) {
         </p>
       </div>
       <figure class="portada__dibujo">
-        <img src="/img/logo.png" width="380" height="363" alt="${t.logoAlt}">
+        <img src="${asset('/img/logo.png')}" width="380" height="363" alt="${t.logoAlt}">
         <figcaption>${t.ciudadA} <span aria-hidden="true">·····</span> ${t.ciudadB}</figcaption>
       </figure>
     </div>
@@ -389,6 +517,8 @@ function inicio(ctx) {
     </div>
   </section>
 
+  ${galleryTeaser(ctx)}
+
   <section class="seccion seccion--tinte">
     <div class="contenedor rejilla rejilla--2">
       <div>
@@ -405,7 +535,23 @@ function inicio(ctx) {
       </aside>
     </div>
   </section>`;
-  return layout(ctx, { body });
+  // Datos estructurados: este sitio web y la organización de la que trata, solo con datos confirmados.
+  const structured = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: c.meta.nombre,
+    url: ctx.siteUrl + ctx.url('inicio'),
+    inLanguage: ctx.lang,
+    description: c.meta.descripcion,
+    about: {
+      '@type': 'NGO',
+      name: c.meta.nombre,
+      alternateName: c.meta.sigla,
+      logo: `${ctx.siteUrl}/img/logo.png`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Guayaquil', addressCountry: 'EC' },
+    },
+  };
+  return layout(ctx, { body, structured });
 }
 
 function historia(ctx) {
@@ -783,7 +929,27 @@ function error(ctx, { status }) {
   return layout(ctx, { title: e.titulo, body, noindex: true });
 }
 
+/** Último recurso si falla la propia página de error: texto fijo en los tres idiomas, sin plantillas. */
+function fallbackError(status) {
+  const code = Number.isInteger(status) ? status : 500;
+  return `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Error ${code}</title>
+</head>
+<body>
+<h1>Error ${code}</h1>
+<p lang="es">Algo salió mal. Inténtalo de nuevo en unos minutos. <a href="/">Ir al inicio</a></p>
+<p lang="en">Something went wrong. Please try again in a few minutes. <a href="/en">Go to the home page</a></p>
+<p lang="nl">Er is iets misgelopen. Probeer het over enkele minuten opnieuw. <a href="/nl">Naar de startpagina</a></p>
+</body>
+</html>`;
+}
+
 module.exports = {
   NAV, FOOT, inicio, historia, personas, proyectos, financiamiento, presencia, verificacion,
-  videos, preguntas, fuentes, contacto, buscar, cookies, privacidad, error,
+  videos, galeria, preguntas, fuentes, contacto, buscar, cookies, privacidad, error, fallbackError,
 };

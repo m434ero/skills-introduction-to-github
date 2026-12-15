@@ -10,7 +10,12 @@ process.env.CONTACT_LIMIT = '12';
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'eslabon-'));
 delete process.env.SITE_MODE;
 const { createApp } = require('../src/app');
-const { readAll } = require('../src/store');
+const store = require('../src/store');
+const { readAll } = store;
+const photoGallery = require('../src/galeria');
+const assets = require('../src/assets');
+const { asset } = assets;
+const pkg = require('../package.json');
 const i18n = require('../src/i18n');
 const content = require('../src/content');
 const videoCatalog = require('../src/videos');
@@ -186,15 +191,42 @@ test('envía las cabeceras de seguridad y solo permite marcos de YouTube y Vimeo
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(res.headers.get('x-powered-by'), null);
   assert.match(res.headers.get('referrer-policy'), /strict-origin/);
-  assert.ok(res.headers.get('permissions-policy'));
+  const permissions = res.headers.get('permissions-policy');
+  for (const feature of ['camera', 'microphone', 'geolocation', 'payment', 'usb']) assert.ok(permissions.includes(`${feature}=()`), feature);
+  // Pantalla completa y reproducción automática no se bloquean: los reproductores de video las usan.
+  assert.doesNotMatch(permissions, /fullscreen|autoplay|interest-cohort/);
+  assert.equal(res.headers.get('x-frame-options'), 'DENY');
+  assert.equal(res.headers.get('cross-origin-opener-policy'), 'same-origin');
+  assert.equal(res.headers.get('cross-origin-resource-policy'), 'same-origin');
 });
 
 test('las páginas no usan estilos ni guiones en línea', async () => {
-  for (const [url, app] of [['/', 'revision'], ['/videos', 'publico'], ['/nl/videos', 'revision'], ['/en/cookies', 'revision'], ['/contacto', 'revision']]) {
+  for (const [url, app] of [['/', 'revision'], ['/videos', 'publico'], ['/nl/videos', 'revision'], ['/en/cookies', 'revision'], ['/contacto', 'revision'], ['/galeria', 'revision'], ['/nl/fotogalerij?area=salud', 'publico'], ['/no-existe', 'revision']]) {
     const body = await text(url, { 'Accept-Language': 'nl' }, app);
-    assert.doesNotMatch(body, /<script(?![^>]*\ssrc=)/, url);
-    assert.doesNotMatch(body, /<style|\sstyle="|\son\w+="/, url);
+    // Los únicos <script> admitidos: archivos propios (src="/js/…") y bloques de datos JSON-LD, que no se ejecutan.
+    const scripts = body.match(/<script\b[^>]*>/g) || [];
+    assert.ok(scripts.length >= 1, url);
+    for (const tag of scripts) {
+      assert.match(tag, /^<script (src="\/js\/[\w./-]+\?v=[0-9a-f]+" defer|type="application\/ld\+json")>$/, `${url}: ${tag}`);
+    }
+    assert.doesNotMatch(body, /<style|\sstyle="|\son\w+="|javascript:/, url);
   }
+});
+
+test('los datos estructurados de la portada son JSON válido y no pueden romper la página', async () => {
+  for (const lang of LANGS) {
+    const body = await text(pathFor(lang, 'inicio'));
+    const blocks = [...body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.equal(blocks.length, 1, lang);
+    assert.doesNotMatch(blocks[0][1], /</, 'el signo < debe ir escapado dentro del bloque');
+    const data = JSON.parse(blocks[0][1]);
+    assert.equal(data['@type'], 'WebSite');
+    assert.equal(data.inLanguage, lang);
+    assert.equal(data.about['@type'], 'NGO');
+    assert.equal(data.about.alternateName, 'FUNESEC');
+  }
+  // Solo la portada lleva el bloque.
+  assert.doesNotMatch(await text('/historia'), /ld\+json/);
 });
 
 test('la cookie CSRF es HttpOnly y SameSite', async () => {
@@ -244,7 +276,12 @@ test('el buscador es propio de cada idioma, ignora tildes y escapa la consulta',
 });
 
 test('la API entrega el contenido de cada idioma', async () => {
-  assert.deepEqual(await (await get('/api/salud')).json(), { ok: true });
+  for (const url of ['/salud', '/api/salud']) {
+    const salud = await get(url);
+    assert.equal(salud.status, 200);
+    assert.equal(salud.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await salud.json(), { ok: true, version: pkg.version });
+  }
   const es = await (await get('/api/contenido')).json();
   const en = await (await get('/api/contenido?lang=en')).json();
   const nl = await (await get('/api/contenido?lang=nl')).json();
@@ -254,6 +291,7 @@ test('la API entrega el contenido de cada idioma', async () => {
   assert.notEqual(nl.inicio.titular, en.inicio.titular);
   assert.equal((await get('/api/contenido?lang=de')).status, 400);
   assert.ok(Array.isArray(await (await get('/api/videos')).json()));
+  assert.equal((await (await get('/api/galeria')).json()).length, photoGallery.load().length);
 });
 
 /* ---------- Formulario de contacto ---------- */
@@ -442,10 +480,10 @@ test('la página de videos muestra el video propio con subtítulos y el aviso de
   assert.ok(propio, 'el catálogo real debe tener al menos un video propio');
   for (const lang of LANGS) {
     const body = await text(pathFor(lang, 'videos'));
-    assert.match(body, /<video controls preload="none" playsinline poster="\/media\/[\w.-]+"/);
-    assert.ok(body.includes(`<source src="${propio.archivo}" type="video/mp4">`));
+    assert.match(body, /<video controls preload="none" playsinline poster="\/media\/[\w.-]+\?v=[0-9a-f]+"/);
+    assert.ok(body.includes(`<source src="${asset(propio.archivo)}" type="video/mp4">`));
     for (const [sub, url] of Object.entries(propio.subtitulos || {})) {
-      const esperado = `<track kind="subtitles" src="${url}" srclang="${sub}" label="${i18n.locale(lang).idiomas[sub]}"${sub === lang ? ' default' : ''}>`;
+      const esperado = `<track kind="subtitles" src="${asset(url)}" srclang="${sub}" label="${i18n.locale(lang).idiomas[sub]}"${sub === lang ? ' default' : ''}>`;
       assert.ok(body.includes(esperado), `${lang}: pista ${sub}`);
     }
     assert.equal((body.match(/<track [^>]* default>/g) || []).length, propio.subtitulos && propio.subtitulos[lang] ? 1 : 0);
@@ -569,6 +607,401 @@ test('el mapa del sitio lista cada página en cada idioma con sus alternativas',
   assert.equal((xml.match(/hreflang="x-default"/g) || []).length, keys.length * LANGS.length);
   assert.ok(xml.includes('<xhtml:link rel="alternate" hreflang="nl" href="http://localhost:3000/nl/geschiedenis"/>'));
   assert.doesNotMatch(xml, /zoeken|\/search|\/buscar/);
+});
+
+/* ---------- Galería de fotos ---------- */
+
+test('la galería tiene página, menú y filtro por área en los tres idiomas', async () => {
+  const fotos = photoGallery.load();
+  assert.ok(fotos.length >= 12);
+  assert.equal(pathFor('es', 'galeria'), '/galeria');
+  assert.equal(pathFor('en', 'galeria'), '/en/gallery');
+  assert.equal(pathFor('nl', 'galeria'), '/nl/fotogalerij');
+  assert.match(await text('/'), /<li><a href="\/galeria">Galería<\/a><\/li>/);
+  assert.match(await text('/en'), /<li><a href="\/en\/gallery">Gallery<\/a><\/li>/);
+  assert.match(await text('/nl'), /<li><a href="\/nl\/fotogalerij">Fotogalerij<\/a><\/li>/);
+
+  for (const lang of LANGS) {
+    const t = i18n.locale(lang).galeria;
+    const url = pathFor(lang, 'galeria');
+    const body = await text(url);
+    // Aviso visible sobre el origen y el permiso de las fotos.
+    assert.ok(body.includes(esc(t.aviso)), `${lang}: aviso`);
+    assert.ok(body.includes(esc(t.avisoMas)), `${lang}: se añadirán más`);
+    assert.match(body, /eslabonsocial\.be/);
+    for (const f of fotos) {
+      assert.ok(body.includes(`<li class="foto" id="foto-${f.id}" data-area="${f.area}">`), `${lang}: ${f.id}`);
+      assert.ok(body.includes(`alt="${esc(f.alt[lang])}"`), `${lang}: alt de ${f.id}`);
+      assert.ok(body.includes(esc(f.pie[lang])), `${lang}: pie de ${f.id}`);
+      assert.ok(body.includes(`<a href="${f.fuente}" rel="noopener noreferrer external">${esc(t.origen)}</a>`), `${lang}: fuente de ${f.id}`);
+      // Sin JavaScript, la miniatura enlaza a la foto grande.
+      assert.ok(body.includes(`<a class="foto__enlace" href="${asset(photoGallery.full(f))}" data-ampliar`), `${lang}: enlace de ${f.id}`);
+    }
+    assert.equal((body.match(/Foto: Eslabonsocial België/g) || []).length, fotos.length);
+    assert.equal((body.match(new RegExp(esc(t.permisoPendiente), 'g')) || []).length, fotos.filter((f) => f.permiso === 'pendiente').length);
+    // Imágenes adaptables, con tamaño declarado y carga diferida.
+    const imgs = body.match(/<img [^>]*\/img\/galeria\/[^>]*>/g);
+    assert.equal(imgs.length, fotos.length);
+    for (const img of imgs) {
+      assert.match(img, / srcset="[^"]+ \d+w/);
+      assert.match(img, / width="\d+" height="\d+" /);
+      assert.match(img, / loading="lazy" decoding="async">$/);
+    }
+    assert.equal((body.match(/<source type="image\/webp" srcset="/g) || []).length, fotos.length);
+    // Visor accesible: un <dialog> con sus botones, que solo abre el JavaScript.
+    assert.match(body, /<dialog class="visor" id="visor" aria-label="[^"]+" data-visor/);
+    assert.doesNotMatch(body, /<dialog[^>]* open/);
+    assert.ok(body.includes(esc(t.cerrar)) && body.includes(esc(t.anterior)) && body.includes(esc(t.siguiente)));
+
+    // Filtro sin JavaScript: enlaces con ?area=…; las demás fotos quedan ocultas.
+    assert.ok(body.includes(`<a href="${url}" data-filtro="" aria-current="true">`), `${lang}: filtro «todas»`);
+    assert.ok(body.includes(`<a href="${url}?area=salud" data-filtro="salud">${esc(t.areas.salud)} `), `${lang}: filtro salud`);
+    const salud = await text(`${url}?area=salud`);
+    const visibles = fotos.filter((f) => f.area === 'salud');
+    assert.equal((salud.match(/<li class="foto" [^>]* hidden>/g) || []).length, fotos.length - visibles.length);
+    for (const f of visibles) assert.ok(salud.includes(`<li class="foto" id="foto-${f.id}" data-area="salud">`));
+    assert.ok(salud.includes(`<a href="${url}?area=salud" data-filtro="salud" aria-current="true">`));
+    assert.ok(salud.includes(`>${esc(visibles.length === 1 ? t.unaFoto : i18n.fmt(t.variasFotos, { n: visibles.length }))}</p>`));
+    assert.ok(salud.includes(`<link rel="canonical" href="http://localhost:3000${url}">`), 'el filtro no cambia la dirección canónica');
+    // Un área desconocida no rompe nada: se muestran todas.
+    const rara = await get(`${url}?area=%3Cscript%3E`);
+    assert.equal(rara.status, 200);
+    assert.doesNotMatch(await rara.text(), /<li class="foto" [^>]* hidden>|<script>/);
+  }
+  // El cambio de idioma conserva el filtro.
+  assert.match(await text('/galeria?area=salud'), /href="\/idioma\/nl\?volver=%2Fgaleria%3Farea%3Dsalud"/);
+  assert.equal((await get('/idioma/nl?volver=%2Fgaleria%3Farea%3Dsalud')).headers.get('location'), '/nl/fotogalerij?area=salud');
+});
+
+test('la portada muestra una selección de la galería y el buscador encuentra las fotos', async () => {
+  const fotos = photoGallery.load();
+  const destacadas = photoGallery.featured(fotos);
+  assert.ok(destacadas.length >= 3 && destacadas.length <= 4);
+  for (const lang of LANGS) {
+    const body = await text(pathFor(lang, 'inicio'));
+    assert.ok(body.includes(esc(i18n.locale(lang).inicio.galeriaTitulo)), lang);
+    for (const f of destacadas) assert.ok(body.includes(`href="${pathFor(lang, 'galeria', `foto-${f.id}`)}"`), `${lang}: ${f.id}`);
+  }
+  const es = await (await get('/api/buscar?q=dispensario')).json();
+  assert.ok(es.results.some((r) => r.url === '/galeria#foto-dispensario' && r.seccion === 'Galería'));
+  const nl = await (await get('/api/buscar?q=rijstveld&lang=nl')).json();
+  assert.ok(nl.results.some((r) => r.url === '/nl/fotogalerij#foto-arroz'));
+  const xml = await text('/sitemap.xml');
+  assert.ok(xml.includes('<loc>http://localhost:3000/en/gallery</loc>'));
+});
+
+test('los archivos de la galería existen, pesan poco y no llevan metadatos EXIF', () => {
+  for (const f of photoGallery.load()) {
+    for (const file of photoGallery.files(f)) {
+      const full = path.join(__dirname, '..', 'public', file);
+      assert.ok(fs.existsSync(full), `falta public${file}`);
+      const data = fs.readFileSync(full);
+      assert.ok(data.length < 260 * 1024, `${file} pesa demasiado`);
+      assert.equal(data.includes(Buffer.from('Exif\0\0')), false, `${file} lleva EXIF`);
+    }
+    // El ancho y el alto declarados son los de la versión más grande (cabecera SOF del JPEG).
+    const jpg = fs.readFileSync(path.join(__dirname, '..', 'public', photoGallery.full(f)));
+    let at = 2;
+    while (at < jpg.length) {
+      const marker = jpg[at + 1];
+      if (marker >= 0xc0 && marker <= 0xc2) break;
+      at += 2 + jpg.readUInt16BE(at + 2);
+    }
+    assert.deepEqual([jpg.readUInt16BE(at + 7), jpg.readUInt16BE(at + 5)], [f.ancho, f.alto], f.id);
+  }
+});
+
+test('la galería se valida al arrancar', () => {
+  const base = photoGallery.load()[0];
+  const con = (cambios) => [{ ...structuredClone(base), ...cambios }];
+  assert.doesNotThrow(() => photoGallery.validate(con({})));
+  assert.throws(() => photoGallery.validate({}), /debe ser una lista/);
+  assert.throws(() => photoGallery.validate([base, base]), /repetido/);
+  assert.throws(() => photoGallery.validate(con({ archivo: '/img/galeria/../../etc/passwd' })), /archivo/);
+  assert.throws(() => photoGallery.validate(con({ archivo: 'https://otro.example/foto' })), /archivo/);
+  assert.throws(() => photoGallery.validate(con({ anchos: [960, 480] })), /anchos/);
+  assert.throws(() => photoGallery.validate(con({ ancho: 123 })), /ancho/);
+  assert.throws(() => photoGallery.validate(con({ area: 'otra' })), /area/);
+  assert.throws(() => photoGallery.validate(con({ pagina: 'inexistente#x' })), /pagina/);
+  assert.throws(() => photoGallery.validate(con({ fuente: 'javascript:alert(1)' })), /fuente/);
+  assert.throws(() => photoGallery.validate(con({ permiso: 'tal vez' })), /permiso/);
+  assert.throws(() => photoGallery.validate(con({ credito: '' })), /credito/);
+  assert.throws(() => photoGallery.validate(con({ alt: { es: 'a', en: 'b' } })), /alt\.nl/);
+  assert.throws(() => createApp({ fotos: con({ pie: { es: 'a', en: 'b', nl: ' ' } }) }), /pie\.nl/);
+  // Una galería vacía es válida: la página lo dice y no hay visor ni muestra en la portada.
+  assert.doesNotThrow(() => photoGallery.validate([]));
+});
+
+/* ---------- Archivos estáticos, caché y extras ---------- */
+
+test('las direcciones de los archivos llevan una versión según su contenido', async () => {
+  // El manifiesto guardado (el que usa la función de Netlify) coincide con los archivos reales.
+  assert.deepEqual(assets.built, assets.scan(), 'src/assets.json está desactualizado: ejecuta npm run assets');
+  assert.match(asset('/css/styles.css'), /^\/css\/styles\.css\?v=[0-9a-f]{10}$/);
+  assert.equal(asset('/no/existe.css'), '/no/existe.css');
+  const body = await text('/en');
+  assert.ok(body.includes(`<link rel="stylesheet" href="${asset('/css/styles.css')}">`));
+  assert.ok(body.includes(`<script src="${asset('/js/app.js')}" defer></script>`));
+  assert.ok(body.includes(`<link rel="manifest" href="${asset('/manifest.webmanifest')}">`));
+  // Ningún archivo propio se pide sin versión.
+  for (const url of ['/', '/nl/videos', '/galeria', '/en/contact']) {
+    const refs = [...(await text(url)).matchAll(/(?:src|href|poster)="(\/(?:css|js|img|media)\/[^"]+)"/g)].map((m) => m[1]);
+    assert.ok(refs.length > 3, url);
+    for (const ref of refs) assert.match(ref, /\?v=[0-9a-f]{10}$/, `${url}: ${ref}`);
+  }
+  const css = await get(asset('/css/styles.css'));
+  assert.equal(css.status, 200);
+  assert.match(css.headers.get('content-type'), /text\/css/);
+  assert.equal(css.headers.get('x-content-type-options'), 'nosniff');
+});
+
+test('cada idioma tiene su imagen para compartir, y hay manifiesto e iconos', async () => {
+  for (const lang of LANGS) {
+    const body = await text(pathFor(lang, 'historia'));
+    const og = /<meta property="og:image" content="http:\/\/localhost:3000(\/img\/compartir-(\w+)\.png\?v=[0-9a-f]+)">/.exec(body);
+    assert.ok(og, lang);
+    assert.equal(og[2], lang);
+    const img = await get(og[1]);
+    assert.equal(img.status, 200);
+    assert.equal(img.headers.get('content-type'), 'image/png');
+    assert.match(body, /<meta property="og:image:width" content="1200">/);
+  }
+  const res = await get('/manifest.webmanifest');
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /application\/manifest\+json/);
+  const manifest = await res.json();
+  assert.equal(manifest.start_url, '/');
+  assert.ok(manifest.icons.some((i) => i.sizes === '512x512' && i.purpose === 'maskable'));
+  for (const icon of manifest.icons) assert.equal((await get(icon.src)).status, 200, icon.src);
+});
+
+test('security.txt indica cómo avisar de un fallo y no ha caducado', async () => {
+  const res = await get('/.well-known/security.txt');
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /text\/plain/);
+  const body = await res.text();
+  assert.match(body, /^Contact: http:\/\/localhost:3000\/contacto$/m);
+  assert.match(body, /^Preferred-Languages: es, en, nl$/m);
+  assert.match(body, /^Canonical: http:\/\/localhost:3000\/\.well-known\/security\.txt$/m);
+  const expires = new Date(/^Expires: (.+)$/m.exec(body)[1]);
+  const days = (expires - Date.now()) / 86400000;
+  assert.ok(days > 30 && days < 366, 'la caducidad debe quedar a menos de un año');
+  const corto = await get('/security.txt');
+  assert.equal(corto.status, 301);
+  assert.equal(corto.headers.get('location'), '/.well-known/security.txt');
+});
+
+test('la configuración de Netlify guarda en caché los archivos con versión', () => {
+  const toml = fs.readFileSync(path.join(__dirname, '..', '..', 'netlify.toml'), 'utf8');
+  for (const dir of ['css', 'js', 'img', 'media']) {
+    assert.match(toml, new RegExp(`for = "/${dir}/\\*"\\n  \\[headers\\.values\\]\\n    Cache-Control = "public, max-age=31536000, immutable"`), dir);
+  }
+  assert.match(toml, /command = "npm test"/);
+});
+
+/* ---------- Errores ---------- */
+
+test('un error del servidor muestra una página 500 en el idioma de la dirección, sin detalles internos', async () => {
+  const original = console.error;
+  const logged = [];
+  console.error = (...args) => logged.push(args);
+  store.useBackend({ name: 'roto', save: async () => { throw new Error('disco lleno: /ruta/secreta'); }, readAll: async () => [], remove: async () => false });
+  try {
+    const { cookie, token } = await session('/nl/contact');
+    const fields = { _csrf: token, nombre: 'Jan Peeters', tipo: 'otro', mensaje: 'Een geldig bericht om op te slaan.', acepto: 'on' };
+    const nl = await post('/nl/contact', fields, cookie);
+    assert.equal(nl.status, 500);
+    const body = await nl.text();
+    assert.match(body, /<html lang="nl"/);
+    assert.ok(body.includes(esc(i18n.locale('nl').errores.generico.titulo)));
+    assert.match(body, /<meta name="robots" content="noindex/);
+    assert.doesNotMatch(body, /ruta\/secreta|disco lleno|at .*\.js:\d+/);
+    const en = await post('/en/contact', fields, cookie);
+    assert.ok((await en.text()).includes(esc(i18n.locale('en').errores.generico.titulo)));
+    assert.equal(logged.length, 2, 'el error se anota en el registro del servidor');
+    // El registro lleva el motivo, nunca el contenido del mensaje.
+    assert.doesNotMatch(logged.map((a) => a.map(String).join(' ')).join('\n'), /Jan Peeters|geldig bericht/);
+  } finally {
+    store.useBackend(null);
+    console.error = original;
+  }
+});
+
+test('los errores anteriores a la lectura de cookies también muestran su página (JSON mal formado)', async () => {
+  const res = await fetch(servers.revision.base + '/en/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{mal' });
+  assert.equal(res.status, 400);
+  assert.deepEqual(await res.json(), { ok: false, error: i18n.locale('en').errores[400].titulo });
+});
+
+test('al superar el límite general se responde 429 con su página, no con un error 500', async () => {
+  const previous = process.env.RATE_LIMIT;
+  const original = console.error;
+  const logged = [];
+  console.error = (...args) => logged.push(args);
+  // config ya está cargado: se crea una aplicación aparte con el límite general bajado.
+  const config = require('../src/config');
+  const limit = config.globalLimit;
+  config.globalLimit = 3;
+  try {
+    await start('limitada', {});
+    let last;
+    for (let i = 0; i < 5; i += 1) last = await get('/nl/vragen', {}, 'limitada');
+    assert.equal(last.status, 429);
+    const body = await last.text();
+    assert.match(body, /<html lang="nl"/);
+    assert.ok(body.includes(esc(i18n.locale('nl').errores[429].titulo)));
+    assert.equal((await get('/api/salud', {}, 'limitada')).status, 429);
+    assert.equal(logged.length, 0);
+  } finally {
+    config.globalLimit = limit;
+    console.error = original;
+    if (previous === undefined) delete process.env.RATE_LIMIT;
+  }
+});
+
+test('la página de error de último recurso no depende de las plantillas', () => {
+  const views = require('../src/views');
+  const page = views.fallbackError(500);
+  assert.match(page, /<html lang="es">/);
+  assert.match(page, /<p lang="en">/);
+  assert.match(page, /<p lang="nl">/);
+  assert.doesNotMatch(page, /<script|style=/);
+  assert.match(views.fallbackError('<x>'), /Error 500/);
+});
+
+/* ---------- Almacén de mensajes ---------- */
+
+/** Imitación en memoria del almacén de @netlify/blobs (setJSON, get, list, delete). */
+function fakeBlobStore() {
+  const data = new Map();
+  return {
+    data,
+    setJSON: async (key, value) => { data.set(key, JSON.stringify(value)); },
+    get: async (key, opts) => (data.has(key) ? (opts && opts.type === 'json' ? JSON.parse(data.get(key)) : data.get(key)) : null),
+    list: async (opts = {}) => ({ blobs: [...data.keys()].filter((k) => !opts.prefix || k.startsWith(opts.prefix)).map((key) => ({ key, etag: 'x' })), directories: [] }),
+    delete: async (key) => { data.delete(key); },
+  };
+}
+
+test('en Netlify los mensajes se guardan en Netlify Blobs, uno por clave', async () => {
+  const fake = fakeBlobStore();
+  store.useBackend(store.blobsBackend(() => fake));
+  try {
+    const { cookie, token } = await session();
+    const res = await post('/en/contact', { _csrf: token, nombre: 'Ann Smith', correo: 'ann@example.org', tipo: 'aporte', mensaje: 'The school is still open.', acepto: 'on' }, cookie);
+    assert.equal(res.status, 303);
+    await new Promise((r) => setTimeout(r, 5)); // las claves se ordenan por fecha, al milisegundo
+    await store.save({ nombre: 'Segundo', correo: '', tipo: 'otro', mensaje: 'Otro mensaje de prueba.' }, 'es');
+    assert.equal(fake.data.size, 2);
+    for (const key of fake.data.keys()) assert.match(key, /^\d{4}-\d{2}-\d{2}\/\d{2}-\d{2}-\d{2}-\d{3}_[0-9a-f-]{36}$/);
+    const all = await store.readAll();
+    assert.deepEqual(all.map((m) => m.nombre), ['Ann Smith', 'Segundo']);
+    assert.equal(all[0].idioma, 'en');
+    assert.equal(all[0].ip, undefined);
+    assert.deepEqual(Object.keys(all[0]).sort(), ['correo', 'fecha', 'id', 'idioma', 'mensaje', 'nombre', 'tipo']);
+    // Borrar un mensaje (por ejemplo, a petición de quien lo envió).
+    assert.equal(await store.remove(all[0].id), true);
+    assert.equal(await store.remove('no-existe'), false);
+    assert.deepEqual((await store.readAll()).map((m) => m.nombre), ['Segundo']);
+    // Tope diario: con el buzón del día lleno se responde 503 y no se guarda nada más.
+    const hoy = new Date().toISOString().slice(0, 10);
+    for (let i = 0; i < store.MAX_PER_DAY; i += 1) fake.data.set(`${hoy}/relleno-${i}`, '{}');
+    await assert.rejects(store.save({ nombre: 'Tercero', correo: '', tipo: 'otro', mensaje: 'No debería guardarse.' }, 'es'), (err) => err.status === 503);
+  } finally {
+    store.useBackend(null);
+  }
+});
+
+test('el almacén se elige según el entorno: archivo en local, Blobs en la función de Netlify', async () => {
+  assert.equal(store.backend().name, 'archivo');
+  // Sin datos de Blobs en el evento no se conecta nada y nunca se lanza un error.
+  assert.equal(store.connectNetlify(null), false);
+  assert.equal(store.connectNetlify({ headers: {} }), false);
+  assert.equal(store.connectNetlify({ blobs: 'esto no es base64 de JSON', headers: {} }), false);
+  assert.equal(process.env.NETLIFY_BLOBS_CONTEXT, undefined);
+
+  // El almacén en archivo también permite borrar un mensaje.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eslabon-archivo-'));
+  const archivo = store.fileBackend(dir);
+  await archivo.save({ id: 'a', nombre: 'Uno' });
+  await archivo.save({ id: 'b', nombre: 'Dos' });
+  assert.equal(await archivo.remove('a'), true);
+  assert.equal(await archivo.remove('a'), false);
+  assert.deepEqual(await archivo.readAll(), [{ id: 'b', nombre: 'Dos' }]);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('con las credenciales del evento de Netlify, los mensajes van al almacén «mensajes» de Blobs', async () => {
+  // Servidor local que imita el punto de acceso de Netlify Blobs y anota lo que recibe.
+  const http = require('node:http');
+  const seen = [];
+  const blobs = new Map();
+  const edge = http.createServer((req, res) => {
+    let body = '';
+    req.on('data', (c) => { body += c; });
+    req.on('end', () => {
+      const url = new URL(req.url, 'http://x');
+      seen.push({ method: req.method, path: url.pathname, auth: req.headers.authorization });
+      if (req.method === 'PUT') { blobs.set(url.pathname, body); res.writeHead(200).end(); return; }
+      if (req.method === 'GET' && blobs.has(url.pathname)) { res.writeHead(200, { 'content-type': 'application/json' }).end(blobs.get(url.pathname)); return; }
+      if (req.method === 'GET') {
+        const prefix = url.searchParams.get('prefix') || '';
+        const base = `${url.pathname}/`;
+        const keys = [...blobs.keys()].filter((k) => k.startsWith(base + prefix)).map((k) => ({ key: k.slice(base.length), etag: 'x' }));
+        res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ blobs: keys, directories: [] }));
+        return;
+      }
+      res.writeHead(404).end();
+    });
+  }).listen(0, '127.0.0.1');
+  await new Promise((r) => edge.once('listening', r));
+  const url = `http://127.0.0.1:${edge.address().port}`;
+  const event = (data) => ({ blobs: Buffer.from(JSON.stringify(data)).toString('base64'), headers: { 'x-nf-site-id': 'sitio-de-prueba', 'x-nf-deploy-id': 'despliegue' } });
+  const config = require('../src/config');
+  const wasServerless = config.serverless;
+  try {
+    config.serverless = true;
+    // 1) Como en las funciones en modo compatible con Lambda: sin dirección «sin caché» → coherencia eventual.
+    assert.equal(store.connectNetlify(event({ url, token: 'ficha-temporal' })), true);
+    assert.equal(store.backend().name, 'netlify-blobs');
+    await store.save({ nombre: 'Desde Netlify', correo: '', tipo: 'otro', mensaje: 'Guardado en Blobs.' }, 'nl');
+    await new Promise((r) => setTimeout(r, 5));
+    // 2) Con dirección «sin caché» se usa coherencia fuerte y también funciona.
+    assert.equal(store.connectNetlify(event({ url, url_uncached: url, token: 'ficha-temporal' })), true);
+    await store.save({ nombre: 'Segundo', correo: '', tipo: 'otro', mensaje: 'También guardado.' }, 'es');
+    const all = await store.readAll();
+    assert.deepEqual(all.map((m) => [m.nombre, m.idioma]), [['Desde Netlify', 'nl'], ['Segundo', 'es']]);
+    const puts = seen.filter((r) => r.method === 'PUT');
+    assert.equal(puts.length, 2);
+    for (const put of puts) {
+      assert.match(put.path, /^\/sitio-de-prueba\/site:mensajes\/\d{4}-\d{2}-\d{2}\//);
+      assert.equal(put.auth, 'Bearer ficha-temporal');
+    }
+  } finally {
+    config.serverless = wasServerless;
+    delete process.env.NETLIFY_BLOBS_CONTEXT;
+    edge.close();
+  }
+  assert.equal(store.backend().name, 'archivo');
+});
+
+test('el cambio de idioma conserva las búsquedas con espacios', async () => {
+  const body = await text('/buscar?q=casita+belga');
+  assert.match(body, /href="\/idioma\/en\?volver=%2Fbuscar%3Fq%3Dcasita%2Bbelga"/);
+  assert.equal((await get('/idioma/en?volver=%2Fbuscar%3Fq%3Dcasita%2Bbelga')).headers.get('location'), '/en/search?q=casita+belga');
+  // Las direcciones externas siguen sin aceptarse.
+  assert.equal((await get('/idioma/en?volver=%2F%2Fmalo.example%2Fa%2Bb')).headers.get('location'), '/en');
+});
+
+test('el enlace del logotipo se llama igual que su texto visible, más «inicio»', async () => {
+  const body = await text('/en/history');
+  assert.match(body, /<a class="logo" href="\/en">\s*<img class="logo__marca" [^>]* alt="">\s*<span class="logo__texto"><strong>Eslabón Social<\/strong> <span>Ecuador · FUNESEC<\/span><\/span>\s*<span class="oculto">, Home<\/span>\s*<\/a>/);
+  assert.doesNotMatch(body, /class="logo"[^>]*aria-label/);
+});
+
+test('el buscador sigue al alcance en las pantallas más angostas', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'public', 'css', 'styles.css'), 'utf8');
+  assert.doesNotMatch(css, /\.buscar-enlace\s*\{[^}]*display:\s*none/);
 });
 
 /* ---------- Límite de envíos (al final: agota el cupo del formulario) ---------- */

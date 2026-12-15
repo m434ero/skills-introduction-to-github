@@ -1,0 +1,270 @@
+[
+  {
+    "id": "preescolar",
+    "archivo": "/img/galeria/preescolar",
+    "anchos": [480, 960],
+    "ancho": 960,
+    "alto": 640,
+    "area": "educacion",
+    "pagina": "proyectos#educacion",
+    "destacada": true,
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/project/kleuter-en-lagere-school",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Una maestra con gafas ayuda a una niña de suéter rosa a leer un libro abierto sobre la mesa; a la izquierda se ve parte de otro niño.",
+      "en": "A teacher wearing glasses helps a girl in a pink jumper read a book lying open on the table; part of another child is visible on the left.",
+      "nl": "Een leerkracht met een bril helpt een meisje in een roze trui lezen in een boek dat open op tafel ligt; links is een ander kind gedeeltelijk te zien."
+    },
+    "pie": {
+      "es": "Una maestra ayuda a una niña a leer. Foto del proyecto de jardín de infantes y escuela primaria.",
+      "en": "A teacher helps a girl to read. Photo from the nursery and primary school project.",
+      "nl": "Een leerkracht helpt een meisje met lezen. Foto van het project kleuter- en lagere school."
+    }
+  },
+  {
+    "id": "dispensario",
+    "archivo": "/img/galeria/dispensario",
+    "anchos": [480, 960],
+    "ancho": 960,
+    "alto": 539,
+    "area": "salud",
+    "pagina": "proyectos#salud",
+    "destacada": true,
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/project/dispensarium",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Edificio de una planta, verde y rojo, con una pancarta que lleva las banderas de Bélgica y Ecuador y dice «Dispensario» y «Fundación Eslabón Social Ecuador»; delante, varias personas adultas y niños conversan y esperan.",
+      "en": "A single-storey green and red building with a banner showing the Belgian and Ecuadorian flags and the words 'Dispensario' and 'Fundación Eslabón Social Ecuador'; in front, several adults and children talk and wait.",
+      "nl": "Een groen-rood gebouw van één verdieping met een spandoek met de Belgische en de Ecuadoraanse vlag en de woorden 'Dispensario' en 'Fundación Eslabón Social Ecuador'; ervoor staan en zitten enkele volwassenen en kinderen te praten en te wachten."
+    },
+    "pie": {
+      "es": "El dispensario rural de la fundación, con varias personas en la entrada.",
+      "en": "The foundation's rural dispensary, with several people at the entrance.",
+      "nl": "Het landelijke dispensarium van de stichting, met enkele mensen aan de ingang."
+    }
+  },
+  {
+    "id": "terrazas",
+    "archivo": "/img/galeria/terrazas",
+    "anchos": [480, 960],
+    "ancho": 960,
+    "alto": 719,
+    "area": "agricultura",
+    "pagina": null,
+    "destacada": true,
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/project/terrasbouw",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Terrazas de cultivo con plantas de plátano y arbustos junto a un estanque; una persona camina entre los cultivos.",
+      "en": "Farming terraces with plantain plants and shrubs beside a pond; a person walks among the crops.",
+      "nl": "Landbouwterrassen met bakbananenplanten en struiken naast een vijver; iemand loopt tussen de gewassen."
+    },
+    "pie": {
+      "es": "Cultivo en terrazas con plátano. Foto del proyecto de terrazas.",
+      "en": "Terraced farmland with plantain. Photo from the terracing project.",
+      "nl": "Terrasbouw met bakbananen. Foto van het project terrasbouw."
+    }
+  },
+  {
+    "id": "casita-belga",
+    "archivo": "/img/galeria/casita-belga",
+    "anchos": [480, 640],
+    "ancho": 640,
+    "alto": 480,
+    "area": "casita",
+    "pagina": "financiamiento#casita-belga",
+    "destacada": true,
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/project/casita-belga",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Fachada revestida de mosaico con un letrero rojo que dice «Casita Belga» y, encima, el emblema redondo de la casa de huéspedes; al fondo, una calle con árboles y un vehículo estacionado.",
+      "en": "A mosaic-clad façade with a red sign reading 'Casita Belga' and, above it, the guesthouse's round emblem; in the background, a tree-lined street and a parked vehicle.",
+      "nl": "Een gevel met mozaïek en een rood bord met de tekst 'Casita Belga', met daarboven het ronde embleem van het gastenverblijf; op de achtergrond een straat met bomen en een geparkeerd voertuig."
+    },
+    "pie": {
+      "es": "El letrero de la casa de huéspedes Casita Belga, en Guayaquil.",
+      "en": "The sign of the Casita Belga guesthouse in Guayaquil.",
+      "nl": "Het uithangbord van gastenverblijf Casita Belga in Guayaquil."
+    }
+  },
+  {
+    "id": "juventud",
+    "archivo": "/img/galeria/juventud",
+    "anchos": [480, 960],
+    "ancho": 960,
+    "alto": 640,
+    "area": "comunidad",
+    "pagina": null,
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/project/jeugdwerking",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Un grupo de niñas y niños sonríe a la cámara en el parterre central de una avenida con tráfico; algunos sostienen pelotas de colores.",
+      "en": "A group of girls and boys smile at the camera on the central reservation of a busy road; some are holding coloured balls.",
+      "nl": "Een groep meisjes en jongens lacht naar de camera op de middenberm van een drukke laan; enkelen houden gekleurde ballen vast."
+    },
+    "pie": {
+      "es": "Niñas y niños en una calle de Guayaquil. Foto del trabajo con jóvenes.",
+      "en": "Children on a street in Guayaquil. Photo from the youth work project.",
+      "nl": "Kinderen in een straat in Guayaquil. Foto van de jeugdwerking."
+    }
+  },
+  {
+    "id": "portada",
+    "archivo": "/img/galeria/portada",
+    "anchos": [480, 960],
+    "ancho": 960,
+    "alto": 640,
+    "area": "comunidad",
+    "pagina": null,
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Una mujer sentada en una hamaca abraza a tres niños pequeños dentro de una vivienda; todos miran a la cámara.",
+      "en": "A woman sitting in a hammock hugs three small children inside a home; they are all looking at the camera.",
+      "nl": "Een vrouw zit in een hangmat en houdt drie kleine kinderen vast in een woning; ze kijken allemaal naar de camera."
+    },
+    "pie": {
+      "es": "Una madre con sus hijos en su casa. Es la imagen de portada del sitio web de la asociación belga.",
+      "en": "A mother with her children at home. This is the banner image of the Belgian association's website.",
+      "nl": "Een moeder met haar kinderen thuis. Dit is de bannerfoto van de website van de Belgische vereniging."
+    }
+  },
+  {
+    "id": "agua-limpia",
+    "archivo": "/img/galeria/agua-limpia",
+    "anchos": [480, 960],
+    "ancho": 960,
+    "alto": 646,
+    "area": "salud",
+    "pagina": null,
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/project/zuiver-water",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Equipo de purificación de agua en una sala de paredes blancas: un depósito azul con filtros y mangueras, un botellón azul y garrafas sobre una mesa.",
+      "en": "Water purification equipment in a white-walled room: a blue tank with filters and hoses, a blue water-cooler bottle and jugs on a table.",
+      "nl": "Waterzuiveringsinstallatie in een ruimte met witte muren: een blauwe tank met filters en slangen, een blauwe waterfles en bidons op een tafel."
+    },
+    "pie": {
+      "es": "Equipo para purificar agua. Foto del proyecto de agua limpia.",
+      "en": "Water purification equipment. Photo from the clean water project.",
+      "nl": "Installatie om water te zuiveren. Foto van het project zuiver water."
+    }
+  },
+  {
+    "id": "escuela-agricola",
+    "archivo": "/img/galeria/escuela-agricola",
+    "anchos": [498],
+    "ancho": 498,
+    "alto": 372,
+    "area": "educacion",
+    "pagina": null,
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/project/landbouwschool",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Edificio blanco de una planta con un mural de cuadros de colores en forma de abanico, un porche con carteles y un patio amplio delante.",
+      "en": "A single-storey white building with a fan-shaped mural of coloured squares, a porch with notice boards and a wide yard in front.",
+      "nl": "Een wit gebouw van één verdieping met een waaiervormige muurschildering van gekleurde vierkanten, een overdekte ingang met affiches en een ruim plein ervoor."
+    },
+    "pie": {
+      "es": "El edificio de la escuela agrícola.",
+      "en": "The agricultural school building.",
+      "nl": "Het gebouw van de landbouwschool."
+    }
+  },
+  {
+    "id": "riego",
+    "archivo": "/img/galeria/riego",
+    "anchos": [480, 960],
+    "ancho": 960,
+    "alto": 539,
+    "area": "agricultura",
+    "pagina": "proyectos#agricultura",
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/project/irrigatie",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Ladera seca cubierta de paja con plantas jóvenes dispersas y un gran ceibo sin hojas en lo alto, bajo un cielo nublado.",
+      "en": "A dry, straw-covered hillside with scattered young plants and a large leafless ceiba tree at the top, under a cloudy sky.",
+      "nl": "Een droge, met stro bedekte helling met verspreide jonge planten en bovenaan een grote, bladerloze ceibaboom, onder een bewolkte hemel."
+    },
+    "pie": {
+      "es": "Ladera seca con un ceibo. Foto del proyecto de riego.",
+      "en": "A dry hillside with a ceiba tree. Photo from the irrigation project.",
+      "nl": "Een droge helling met een ceibaboom. Foto van het project irrigatie."
+    }
+  },
+  {
+    "id": "arroz",
+    "archivo": "/img/galeria/arroz",
+    "anchos": [519],
+    "ancho": 519,
+    "alto": 291,
+    "area": "agricultura",
+    "pagina": null,
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/project/rijst",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Arrozal inundado con plantas jóvenes de arroz en hileras; al borde, un dique de tierra.",
+      "en": "A flooded paddy field with rows of young rice plants; along the edge, an earth bank.",
+      "nl": "Een ondergelopen rijstveld met rijen jonge rijstplanten; aan de rand een aarden dijkje."
+    },
+    "pie": {
+      "es": "Arrozal con plantas jóvenes. Foto del proyecto de arroz.",
+      "en": "A paddy field with young plants. Photo from the rice project.",
+      "nl": "Rijstveld met jonge planten. Foto van het project rijst."
+    }
+  },
+  {
+    "id": "cooperativa",
+    "archivo": "/img/galeria/cooperativa",
+    "anchos": [480, 960],
+    "ancho": 960,
+    "alto": 720,
+    "area": "agricultura",
+    "pagina": null,
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/project/co%C3%B6peratief",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Terreno rural con plantas jóvenes de plátano junto a un estanque; al fondo, una construcción de madera de dos pisos entre árboles.",
+      "en": "Rural land with young plantain plants beside a pond; in the background, a two-storey wooden building among trees.",
+      "nl": "Landelijk terrein met jonge bakbananenplanten naast een vijver; op de achtergrond een houten gebouw van twee verdiepingen tussen de bomen."
+    },
+    "pie": {
+      "es": "Terreno de la cooperativa rural.",
+      "en": "Land belonging to the rural cooperative.",
+      "nl": "Terrein van de landelijke coöperatie."
+    }
+  },
+  {
+    "id": "caminos-electricidad",
+    "archivo": "/img/galeria/caminos-electricidad",
+    "anchos": [480, 747],
+    "ancho": 747,
+    "alto": 497,
+    "area": "comunidad",
+    "pagina": null,
+    "credito": "Foto: Eslabonsocial België",
+    "fuente": "https://www.eslabonsocial.be/project/wegen-en-elektriciteit",
+    "permiso": "pendiente",
+    "alt": {
+      "es": "Una apisonadora compacta un camino de tierra en una zona rural seca; a la derecha, una cerca de madera con un letrero.",
+      "en": "A road roller compacts a dirt road in a dry rural area; on the right, a wooden fence with a sign.",
+      "nl": "Een wals verdicht een aardeweg in een droog landelijk gebied; rechts een houten omheining met een bord."
+    },
+    "pie": {
+      "es": "Obras en un camino rural. Foto del proyecto de caminos y electricidad.",
+      "en": "Work on a rural road. Photo from the roads and electricity project.",
+      "nl": "Werken aan een landweg. Foto van het project wegen en elektriciteit."
+    }
+  }
+]

@@ -26,6 +26,8 @@ module.exports = {
   siteUrl: (process.env.SITE_URL || process.env.DEPLOY_PRIME_URL || process.env.URL || 'http://localhost:3000').replace(/\/+$/, ''),
   contactEmail: process.env.CONTACT_EMAIL || '',
   contactLimit: Number(process.env.CONTACT_LIMIT) || 5,
+  // Máximo de peticiones a páginas y API por IP cada 15 minutos.
+  globalLimit: Number(process.env.RATE_LIMIT) || 300,
   serverless: process.env.SERVERLESS === '1',
   forceHttps: process.env.FORCE_HTTPS === '1',
   // 'revision' (por defecto): versión preliminar, cerrada a buscadores. 'publico': sitio abierto.

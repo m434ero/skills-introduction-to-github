@@ -183,6 +183,162 @@
     if (firstError) firstError.focus();
   }
 
+  /* ---------- Idioma: conservar el ancla (#salud) al cambiar de idioma ---------- */
+  // El ancla no viaja al servidor: se añade a la dirección de vuelta justo antes de navegar.
+  doc.addEventListener('click', function (event) {
+    var link = closest(event.target, '.idiomas a');
+    var hash = window.location.hash;
+    if (!link || !/^#[\w-]{1,60}$/.test(hash)) return;
+    var at = link.href.indexOf('volver=');
+    if (at < 0 || link.href.indexOf('%23', at) >= 0) return;
+    link.href += encodeURIComponent(hash);
+  });
+
+  /* ---------- Galería: filtro por área sin recargar ---------- */
+  var grid = doc.querySelector('[data-galeria]');
+  var filters = doc.querySelector('[data-filtros]');
+  var counter = doc.querySelector('[data-cuenta]');
+
+  function visiblePhotos() {
+    var all = grid ? grid.querySelectorAll('[data-ampliar]') : [];
+    var out = [];
+    for (var p = 0; p < all.length; p += 1) {
+      var item = closest(all[p], '.foto');
+      if (item && !item.hidden) out.push(all[p]);
+    }
+    return out;
+  }
+
+  function applyFilter(area) {
+    var items = grid.querySelectorAll('.foto');
+    var shown = 0;
+    for (var f = 0; f < items.length; f += 1) {
+      var match = !area || items[f].getAttribute('data-area') === area;
+      items[f].hidden = !match;
+      if (match) shown += 1;
+    }
+    var links = filters.querySelectorAll('[data-filtro]');
+    for (var l = 0; l < links.length; l += 1) {
+      if (links[l].getAttribute('data-filtro') === area) links[l].setAttribute('aria-current', 'true');
+      else links[l].removeAttribute('aria-current');
+    }
+    if (counter) {
+      var one = counter.getAttribute('data-una') || '';
+      var many = counter.getAttribute('data-varias') || '';
+      counter.textContent = shown === 1 ? one : many.replace('{n}', shown);
+    }
+  }
+
+  if (grid && filters) {
+    filters.addEventListener('click', function (event) {
+      var link = closest(event.target, '[data-filtro]');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+      event.preventDefault();
+      applyFilter(link.getAttribute('data-filtro') || '');
+      // La dirección sigue siendo la del enlace: se puede compartir y funciona sin JavaScript.
+      if (window.history && window.history.replaceState) window.history.replaceState(null, '', link.href);
+    });
+  }
+
+  /* ---------- Galería: visor de fotos en un <dialog> ---------- */
+  // Sin <dialog> o sin JavaScript, cada miniatura es un enlace normal a la foto grande.
+  var viewer = doc.querySelector('[data-visor]');
+  if (grid && viewer && typeof viewer.showModal === 'function') {
+    var stage = viewer.querySelector('[data-imagen]');
+    var captionBox = viewer.querySelector('[data-pie]');
+    var creditBox = viewer.querySelector('[data-credito-visor]');
+    var positionBox = viewer.querySelector('[data-posicion-texto]');
+    var prevButton = viewer.querySelector('[data-anterior]');
+    var nextButton = viewer.querySelector('[data-siguiente]');
+    var positionText = viewer.getAttribute('data-posicion') || '';
+    var photos = [];
+    var current = -1;
+
+    var empty = function (node) {
+      while (node.firstChild) node.removeChild(node.firstChild);
+    };
+
+    var show = function (index) {
+      if (index < 0 || index >= photos.length) return;
+      current = index;
+      var link = photos[index];
+      var item = closest(link, '.foto');
+      var thumb = link.querySelector('img');
+
+      var width = Number(link.getAttribute('data-ancho')) || 0;
+      // La foto nunca se muestra más ancha que su archivo más grande: no se amplía ni se ve borrosa.
+      var sizes = width ? 'min(' + width + 'px, 100vw)' : '100vw';
+      var picture = doc.createElement('picture');
+      var source = doc.createElement('source');
+      source.type = 'image/webp';
+      source.setAttribute('srcset', link.getAttribute('data-webp') || '');
+      source.setAttribute('sizes', sizes);
+      var img = doc.createElement('img');
+      img.setAttribute('srcset', link.getAttribute('data-jpg') || '');
+      img.setAttribute('sizes', sizes);
+      img.src = link.href;
+      img.alt = thumb ? thumb.alt : '';
+      img.width = width;
+      img.height = Number(link.getAttribute('data-alto')) || 0;
+      img.decoding = 'async';
+      picture.appendChild(source);
+      picture.appendChild(img);
+      empty(stage);
+      stage.appendChild(picture);
+
+      var caption = item ? item.querySelector('.foto__pie') : null;
+      captionBox.textContent = caption ? caption.textContent : '';
+      empty(creditBox);
+      var credit = item ? item.querySelector('[data-credito]') : null;
+      if (credit) creditBox.appendChild(credit.cloneNode(true));
+      positionBox.textContent = positionText.replace('{n}', index + 1).replace('{total}', photos.length);
+      prevButton.disabled = index === 0;
+      nextButton.disabled = index === photos.length - 1;
+    };
+
+    grid.addEventListener('click', function (event) {
+      var link = closest(event.target, '[data-ampliar]');
+      // Con Ctrl, Mayús o botón central se respeta el enlace normal a la foto.
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+      photos = visiblePhotos();
+      var index = photos.indexOf(link);
+      if (index < 0) return;
+      event.preventDefault();
+      show(index);
+      root.className = (root.className + ' con-visor').replace(/^\s+/, '');
+      viewer.showModal();
+    });
+
+    prevButton.addEventListener('click', function () { show(current - 1); });
+    nextButton.addEventListener('click', function () { show(current + 1); });
+    viewer.querySelector('[data-cerrar]').addEventListener('click', function () { viewer.close(); });
+
+    viewer.addEventListener('keydown', function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      var key = event.key;
+      if (key === 'ArrowLeft' || key === 'Left') { show(current - 1); event.preventDefault(); }
+      else if (key === 'ArrowRight' || key === 'Right') { show(current + 1); event.preventDefault(); }
+      else if (key === 'Home') { show(0); event.preventDefault(); }
+      else if (key === 'End') { show(photos.length - 1); event.preventDefault(); }
+    });
+
+    // Un clic en el fondo oscuro (fuera del cuadro) cierra el visor.
+    viewer.addEventListener('click', function (event) {
+      if (event.target !== viewer) return;
+      var box = viewer.getBoundingClientRect();
+      var inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) viewer.close();
+    });
+
+    // Al cerrar (botón, Esc o fondo), el foco vuelve a la miniatura de la foto que se estaba viendo.
+    viewer.addEventListener('close', function () {
+      root.className = root.className.replace(/(^|\s)con-visor(?=\s|$)/g, '').replace(/^\s+/, '');
+      var back = photos[current];
+      empty(stage);
+      if (back && back.focus) back.focus();
+    });
+  }
+
   /* ---------- Enlaces externos en pestaña nueva ---------- */
   var links = doc.querySelectorAll('a[rel~="external"]');
   for (var i = 0; i < links.length; i += 1) links[i].setAttribute('target', '_blank');

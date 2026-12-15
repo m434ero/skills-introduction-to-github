@@ -11,10 +11,13 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "pretest": "node scripts/build-assets.js",
     "test": "node --test",
+    "assets": "node scripts/build-assets.js",
     "mensajes": "node scripts/mensajes.js"
   },
   "dependencies": {
+    "@netlify/blobs": "^10.7.13",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
     "express": "^4.22.3",
